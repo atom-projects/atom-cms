@@ -52,3 +52,5 @@ CODE_REVIEW.md
 
 # Local backups taken before switching emulator drivers.
 .env.backup-*
+
+/public/assets/official/art
