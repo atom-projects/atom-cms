@@ -1,5 +1,5 @@
 @php
-    $preferred = ['atom', 'sunrise', 'marine', 'danlie', 'habton', 'habton_capitalized'];
+    $preferred = ['official', 'atom', 'sunrise', 'marine', 'danlie', 'habton', 'habton_capitalized'];
     $found = collect(\Illuminate\Support\Facades\File::directories(public_path('assets/images/logo-generator')))->map(fn (string $path): string => basename($path));
     $fonts = collect($preferred)->intersect($found)->merge($found->diff($preferred)->sort())->values();
     $subheading = 'font-ubuntu-condensed m-0 text-xl leading-[1.2] font-normal text-white uppercase [text-shadow:0_1px_rgba(0,0,0,0.3)]';
@@ -89,14 +89,17 @@
     <script>
         function logoGenerator() {
             return {
-                fontType: 'atom',
+                fontType: 'official',
                 text: '',
                 get generateLogoHtml() {
                     let sanitizedText = this.text.toLowerCase().replace(/[^a-z ]/g, '');
+                    // Letters of the official font overlap, like the font's own renderer draws them.
+                    const { gap, space } = this.fontType === 'official' ? { gap: -14, space: 38 } : { gap: 2, space: 15 };
                     let html = '';
                     for (let i = 0; i < sanitizedText.length; i++) {
                         let letter = sanitizedText[i];
-                        html += (letter === ' ') ? '<div style="width: 15px;"></div>' : `<img src="/assets/images/logo-generator/${this.fontType}/${letter}.png" alt="${letter}">`;
+                        const margin = i > 0 ? `margin-left: ${gap - 2}px;` : '';
+                        html += (letter === ' ') ? `<div style="width: ${space}px; ${margin}"></div>` : `<img src="/assets/images/logo-generator/${this.fontType}/${letter}.png" alt="${letter}" style="${margin}">`;
                     }
                     return html;
                 },
