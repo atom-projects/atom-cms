@@ -64,7 +64,7 @@ test('website pages link the manifest and offer the install banner', function (s
         ->assertSee('viewport-fit=cover', false)
         ->assertSee('data-install-app="page"', false)
         ->assertSee('Play Habbo Retro as an app');
-})->with(['atom', 'dusk']);
+})->with(['atom', 'dusk', 'official']);
 
 test('the nitro client offers the install banner and fits the phone screen', function (string $theme) {
     setSetting('theme', $theme);
@@ -76,4 +76,4 @@ test('the nitro client offers the install banner and fits the phone screen', fun
         ->assertSee('data-install-app="game"', false)
         ->assertSee('data-client-viewport', false)
         ->assertSee('allow="fullscreen; autoplay; clipboard-read; clipboard-write; screen-wake-lock; web-share"', false);
-})->with(['atom', 'dusk']);
+})->with(['atom', 'dusk', 'official']);

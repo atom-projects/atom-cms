@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../../../../node_modules/flowbite";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: Ubuntu, "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif;
+}
+
+@layer base {
+    body {
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        overflow-x: hidden;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+img {
+    -webkit-user-drag: none;
+    user-drag: none;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/official/fonts/UbuntuRegular-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/official/fonts/UbuntuRegular-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/official/fonts/UbuntuBold-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/official/fonts/UbuntuBold-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@font-face {
+  font-family: "Ubuntu Condensed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/official/fonts/UbuntuCondensed-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Ubuntu Condensed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/official/fonts/UbuntuCondensed-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+/* Sprite pieces set --sprite and --sprite-2x to their positions in each sheet. */
+@layer components {
+  .official-sprite {
+    background-image: url("/assets/official/art/sprite.png");
+    background-position: var(--sprite);
+    background-repeat: no-repeat;
+  }
+
+  @media (min-resolution: 2dppx) {
+    .official-sprite {
+      background-image: url("/assets/official/art/sprite@2x.png");
+      background-position: var(--sprite-2x);
+      background-size: 607px 577px;
+    }
+  }
+}
+
+@utility font-ubuntu {
+  font-family:
+    Ubuntu, "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode",
+    "Lucida Sans", Tahoma, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Noto Color Emoji";
+}
+
+@utility font-ubuntu-condensed {
+  font-family:
+    "Ubuntu Condensed", "Trebuchet MS", "Lucida Grande",
+    "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+}
+
+@layer base {
+  /* Links keep their colour on hover here; Dusk's lilac hover stays on Dusk pages. */
+  .official-page a:hover {
+    color: inherit;
+  }
+}
+
+@keyframes official-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The ticket editor's frame and toolbar in the theme blue; TinyMCE draws them outside its content frame. */
+.official-page .tox.tox-tinymce {
+  border: 3px solid #275d8e;
+  border-radius: 5px;
+}
+
+.official-page .tox .tox-editor-header,
+.official-page .tox .tox-menubar,
+.official-page .tox .tox-toolbar,
+.official-page .tox .tox-toolbar__primary,
+.official-page .tox .tox-toolbar-overlord,
+.official-page .tox .tox-statusbar {
+  background: #0e3955 !important;
+  border-color: #275d8e !important;
+}
+
+.official-page .tox .tox-mbtn,
+.official-page .tox .tox-tbtn,
+.official-page .tox .tox-statusbar,
+.official-page .tox .tox-statusbar a,
+.official-page .tox .tox-statusbar__path-item {
+  color: #ffffff !important;
+}
+
+.official-page .tox .tox-tbtn svg {
+  fill: #ffffff !important;
+}
+
+.official-page .tox .tox-mbtn:hover:not(:disabled),
+.official-page .tox .tox-tbtn:hover:not(:disabled),
+.official-page .tox .tox-tbtn--enabled {
+  background: #0b6395 !important;
+}
+
+.official-page .tox .tox-edit-area::before {
+  border-color: #0074a6 !important;
+}
+
+.official-page .tox .tox-tbtn,
+.official-page .tox .tox-mbtn,
+.official-page .tox .tox-toolbar__group,
+.official-page .tox .tox-tbtn--select {
+  background: transparent !important;
+}
+
+.official-page .tox .tox-mbtn__select-label,
+.official-page .tox .tox-tbtn__select-label,
+.official-page .tox .tox-tbtn__select-chevron svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.official-page .tox .tox-promotion {
+  background: #0e3955 !important;
+}
+
+.official-page .tox .tox-statusbar__branding svg {
+  fill: #ffffff !important;
+}
+
+/* Notices (toasts) are teleported outside the page frame, so they are styled by theme. */
+html[data-theme="official"] [aria-live="polite"] > [data-kind] {
+  border: 2px solid #2685bc;
+  border-left-width: 6px;
+  border-radius: 3px;
+  background: #0b6395;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  font-family: Ubuntu, "Trebuchet MS", sans-serif;
+  line-height: 1.4;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind="success"] {
+  border-left-color: #8eda55;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind="error"] {
+  border-left-color: #f37387;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind="success"] svg,
+html[data-theme="official"]
+  [aria-live="polite"]
+  > [data-kind="success"]
+  > div:last-child {
+  color: #8eda55;
+  background-color: #8eda55;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind="error"] svg,
+html[data-theme="official"]
+  [aria-live="polite"]
+  > [data-kind="error"]
+  > div:last-child {
+  color: #f37387;
+  background-color: #f37387;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind] svg {
+  background-color: transparent;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind] > button {
+  color: #cfe8f5;
+}
+
+/* Shared Atom parts read these Dusk colour variables; give them this theme's colours. */
+html[data-theme="official"] {
+  --panel: #0b6395;
+  --header: #0e3955;
+  --border: #2685bc;
+  --text: #ffffff;
+  --muted: #cfe8f5;
+  --accent: #00813e;
+  --accent-border: #8eda55;
+  --accent-active: #006743;
+}
+
+html[data-theme="official"] [role="region"].fixed,
+html[data-theme="official"] [aria-labelledby="install-guide-title"] {
+  border: 2px solid #2685bc;
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  font-family: Ubuntu, "Trebuchet MS", sans-serif;
+}
+
+html[data-theme="official"] [role="region"].fixed button,
+html[data-theme="official"] [aria-labelledby="install-guide-title"] button {
+  border-radius: 5px;
+}
+
+html[data-theme="official"] [aria-labelledby="install-guide-title"] h2 {
+  font-family: "Ubuntu Condensed", "Trebuchet MS", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Keep the page from shifting sideways when a popup hides the scrollbar. */
+html[data-theme="official"] {
+  scrollbar-gutter: stable;
+}
+
+.atom-align-left {
+    float: left;
+    margin: 0 10px 10px 0;
+}
+
+.atom-align-right {
+    float: right;
+    margin: 0 0 10px 10px;
+}
+
+.atom-align-center {
+    display: block;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.atom-align-center > * {
+    text-align: center;
+}
+
+#article-content a {
+    color: #53b2f8;
+}
+
+.badge-drawer-palette {
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #000;
+    height: 40px;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    display: flex;
+    border-width: 3px;
+    border-color: #b6bec5;
+    position: relative;
+    overflow: hidden;
+    max-width: 38px;
+    width: 100%;
+
+    &::after {
+        content: "";
+        z-index: 2;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background-color: #fff;
+        opacity: .1;
+    }
+}

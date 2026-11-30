@@ -34,4 +34,4 @@ test('the nitro client can show the website while the hotel keeps running', func
         ->assertSee('data-website-frame', false)
         ->assertSee('data-return-to-hotel', false)
         ->assertSee('data-exit-urls="' . route('logout') . ' ' . route('flash-client') . '"', false);
-})->with(['atom', 'dusk']);
+})->with(['atom', 'dusk', 'official']);

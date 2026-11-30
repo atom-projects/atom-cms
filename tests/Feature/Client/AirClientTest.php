@@ -62,4 +62,4 @@ test('the me page shows the air client button only when it is enabled', function
 
     config(['habbo.client.air_enabled' => true]);
     $this->actingAs($user)->get(route('me.show'))->assertOk()->assertSee('href="' . route('air-client') . '"', false)->assertSee('Open AIR client');
-})->with(['atom', 'dusk']);
+})->with(['atom', 'dusk', 'official']);
