@@ -56,6 +56,12 @@
                             <img src="{{ asset('/assets/images/logo-generator/habbo_modern/c.png') }}" alt="Letter c">
                         </div>
 
+                        <div x-bind:class="{'bg-gray-200 dark:bg-gray-900 ring-2 ring-emerald-700': fontType === 'official'}" class="h-24 rounded border border-gray-300 dark:border-gray-700 p-2 flex gap-2 overflow-hidden justify-center items-center transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-gray-900 cursor-pointer" x-on:click="selectFont('official')">
+                            <img src="{{ asset('/assets/images/logo-generator/official/a.png') }}" alt="Letter a" class="max-h-full min-w-0 object-contain">
+                            <img src="{{ asset('/assets/images/logo-generator/official/b.png') }}" alt="Letter b" class="max-h-full min-w-0 object-contain">
+                            <img src="{{ asset('/assets/images/logo-generator/official/c.png') }}" alt="Letter c" class="max-h-full min-w-0 object-contain">
+                        </div>
+
                     </div>
 
                    <div class="mt-4">
@@ -79,10 +85,13 @@
                 text: '',
                 get generateLogoHtml() {
                     let sanitizedText = this.text.toLowerCase().replace(/[^a-z ]/g, '');
+                    // Letters of the official font overlap, like the font's own renderer draws them.
+                    const { gap, space } = this.fontType === 'official' ? { gap: -14, space: 38 } : { gap: 2, space: 15 };
                     let html = '';
                     for (let i = 0; i < sanitizedText.length; i++) {
                         let letter = sanitizedText[i];
-                        html += (letter === ' ') ? '<div style="width: 15px;"></div>' : `<img src="/assets/images/logo-generator/${this.fontType}/${letter}.png" alt="${letter}">`;
+                        const margin = i > 0 ? `margin-left: ${gap - 2}px;` : '';
+                        html += (letter === ' ') ? `<div style="width: ${space}px; ${margin}"></div>` : `<img src="/assets/images/logo-generator/${this.fontType}/${letter}.png" alt="${letter}" style="${margin}">`;
                     }
                     return html;
                 },
