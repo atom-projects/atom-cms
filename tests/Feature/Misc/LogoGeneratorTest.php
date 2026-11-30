@@ -54,3 +54,31 @@ test('users without the permission cannot replace the logo', function () {
 
     expect(setting('cms_logo'))->not->toContain('generated-logos');
 });
+
+test('the official logo font ships every letter', function () {
+    foreach (range('a', 'z') as $letter) {
+        expect(public_path("assets/images/logo-generator/official/{$letter}.png"))->toBeFile();
+    }
+});
+
+test('every theme offers the official logo font', function (string $theme) {
+    setSetting('theme', $theme);
+    setSetting('enable_caching', '0');
+
+    $this->actingAs(User::factory()->create(['rank' => 7]))
+        ->get(route('logo-generator.index'))
+        ->assertOk()
+        ->assertSee("selectFont('official')", false)
+        ->assertSee('/assets/images/logo-generator/official/a.png', false);
+})->with(['atom', 'dusk', 'official']);
+
+test('the official theme picks the official logo font first', function () {
+    setSetting('theme', 'official');
+    setSetting('enable_caching', '0');
+
+    $this->actingAs(User::factory()->create(['rank' => 7]))
+        ->get(route('logo-generator.index'))
+        ->assertOk()
+        ->assertSee("fontType: 'official'", false)
+        ->assertSeeInOrder(['logo-generator/official/a.png', 'logo-generator/atom/a.png'], false);
+});

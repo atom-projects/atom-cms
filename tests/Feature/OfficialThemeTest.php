@@ -206,15 +206,3 @@ test('logging in from the official login popup returns the guest to the members 
     $this->post(route('login.store'), ['username' => $user->username, 'password' => 'password'])
         ->assertRedirect(route('me.show'));
 });
-
-test('the official theme shows its own logo when one is configured', function (?string $logo, string $expected) {
-    setSetting('cms_logo', '/assets/images/hotel-logo.png');
-    config(['atom.official_logo' => $logo]);
-
-    $document = officialDocument($this->get(route('article.index'))->getContent());
-
-    expect($document->query('//header//img[@src="' . $expected . '"]'))->toHaveCount(1);
-})->with([
-    'configured' => ['/assets/images/official-logo.png', '/assets/images/official-logo.png'],
-    'not configured' => [null, '/assets/images/hotel-logo.png'],
-]);

@@ -105,20 +105,6 @@
                         </header>
 
                         <div class="flex flex-wrap items-end gap-4 p-4">
-                            @foreach ([['x', __('X position'), 2000], ['y', __('Y position'), 2000], ['z', __('Layer'), 1000]] as [$key, $text, $max])
-                                <label class="{{ $label }}">
-                                    {{ $text }}
-                                    <input
-                                        type="number"
-                                        min="0"
-                                        max="{{ $max }}"
-                                        class="{{ $input }} w-28 tabular-nums"
-                                        :value="selectedItem.{{ $key }} || 0"
-                                        @input="selectedItem.{{ $key }} = Math.max(0, Math.min({{ $max }}, parseInt($event.target.value, 10) || 0))"
-                                    >
-                                </label>
-                            @endforeach
-
                             <label class="m-0 flex h-[35px] cursor-pointer items-center gap-2 text-sm leading-[1.4] font-normal text-white">
                                 <input type="checkbox" class="m-0 size-4 accent-[#00813e]" :checked="!!selectedItem.is_reversed" @change="selectedItem.is_reversed = $event.target.checked">
                                 {{ __('Flip image') }}

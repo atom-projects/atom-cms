@@ -277,6 +277,20 @@ html[data-theme="official"] [aria-labelledby="install-guide-title"] h2 {
   text-transform: uppercase;
 }
 
+/* The theme menu sits above layer 100, so lift the install banner and guide over it. */
+html[data-theme="official"] [role="region"].fixed {
+  z-index: 300;
+}
+
+html[data-theme="official"] div:has(> [aria-labelledby="install-guide-title"]) {
+  z-index: 1060;
+}
+
+/* The guide's blue system icons vanish on this theme's blue panel. */
+html[data-theme="official"] [aria-labelledby="install-guide-title"] ol svg {
+  color: #ffffff;
+}
+
 /* Keep the page from shifting sideways when a popup hides the scrollbar. */
 html[data-theme="official"] {
   scrollbar-gutter: stable;
