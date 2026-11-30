@@ -46,7 +46,11 @@
                                 <x-official.login-fields />
                             </div>
 
-                            <a href="{{ route('forgot.password.get') }}" class="mx-auto my-[5px] block text-center text-sm text-white">
+                            <a
+                                href="{{ route('forgot.password.get') }}"
+                                x-on:click.prevent="$dispatch('open-modal', 'official-forgot')"
+                                class="mx-auto my-[5px] block text-center text-sm text-white"
+                            >
                                 {{ __("I've forgotten my password") }}
                             </a>
                         </div>

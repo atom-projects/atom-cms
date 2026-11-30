@@ -4,7 +4,14 @@
     <div class="mx-auto max-w-[280px] pb-1.5">
         <x-official.login-fields />
 
-        <a href="{{ route('forgot.password.get') }}" class="mx-auto my-[5px] block text-center text-sm text-white">
+        <a
+            href="{{ route('forgot.password.get') }}"
+            @unless ($locked)
+                x-data
+                x-on:click.prevent="$dispatch('close-modal', 'official-login'); $dispatch('open-modal', 'official-forgot')"
+            @endunless
+            class="mx-auto my-[5px] block text-center text-sm text-white"
+        >
             {{ __("I've forgotten my password") }}
         </a>
 

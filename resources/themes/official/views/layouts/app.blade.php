@@ -1,4 +1,4 @@
-@props(['title' => null, 'locked' => false])
+@props(['title' => null, 'locked' => false, 'forgot' => false])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="official">
@@ -36,7 +36,7 @@
                 @endisset
 
                 <main class="relative mx-auto my-6 max-w-[1200px] px-3">
-                    @if ($locked)
+                    @if ($locked || $forgot)
                         <div class="pointer-events-none select-none blur-[3px]" aria-hidden="true">
                             <div class="mb-6 h-10 w-72 max-w-full rounded-[3px] bg-white/25"></div>
                             <div class="min-[959px]:flex min-[959px]:gap-6">
@@ -66,6 +66,7 @@
 
         @guest
             <x-official.login-modal :locked="$locked" />
+            <x-official.forgot-modal :locked="$forgot" />
         @endguest
 
         <x-fancybox-assets />

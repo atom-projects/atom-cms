@@ -46,9 +46,9 @@ test('the official theme gives guests the main menu and a login popup', function
 
     expect($login)->toHaveCount(1)
         ->and($login->item(0)->getAttribute('method'))->toBe('POST')
-        ->and($document->query('//*[@role="dialog"]//form//input[@name="_token" and @value="' . csrf_token() . '"]'))->toHaveCount(1)
-        ->and($document->query('//*[@role="dialog"]//form//input[@name="username"]'))->toHaveCount(1)
-        ->and($document->query('//*[@role="dialog"]//form//input[@name="password" and @type="password"]'))->toHaveCount(1)
+        ->and($document->query('//*[@role="dialog" and @aria-label="Login"]//form//input[@name="_token" and @value="' . csrf_token() . '"]'))->toHaveCount(1)
+        ->and($document->query('//*[@role="dialog" and @aria-label="Login"]//form//input[@name="username"]'))->toHaveCount(1)
+        ->and($document->query('//*[@role="dialog" and @aria-label="Login"]//form//input[@name="password" and @type="password"]'))->toHaveCount(1)
         ->and($document->query('//form[@action="' . route('logout') . '"]'))->toHaveCount(0)
         ->and($document->query('//a[@href="' . route('nitro-client') . '"]'))->toHaveCount(0);
 });
@@ -147,4 +147,34 @@ test('the official theme marks its pages and loads its own fonts', function () {
     expect($response->getContent())
         ->toContain('data-theme="official"')
         ->toContain('assets/official/fonts/UbuntuRegular-latin.woff2');
+});
+
+test('the official theme gives guests a forgot password popup', function () {
+    $response = $this->get(route('article.index'))->assertOk();
+    $document = officialDocument($response->getContent());
+
+    $form = $document->query('//*[@role="dialog" and @aria-label="Forgot your password?"]//form[@action="' . route('forgot.password.post') . '"]');
+
+    expect($form)->toHaveCount(1)
+        ->and($form->item(0)->getAttribute('method'))->toBe('POST')
+        ->and($document->query('//*[@aria-label="Forgot your password?"]//form//input[@name="_token" and @value="' . csrf_token() . '"]'))->toHaveCount(1)
+        ->and($document->query('//*[@aria-label="Forgot your password?"]//form//input[@name="mail" and @type="email"]'))->toHaveCount(1)
+        ->and($document->query('//*[@aria-label="Login"]//a[@href="' . route('forgot.password.get') . '"]'))->toHaveCount(1);
+});
+
+test('the official forgot password page is the popup over a blurred page', function () {
+    $response = $this->get(route('forgot.password.get'))->assertOk();
+    $document = officialDocument($response->getContent());
+
+    expect($document->query('//*[@role="dialog" and @aria-label="Forgot your password?"]//input[@name="mail"]'))->toHaveCount(1)
+        ->and($document->query('//main//form'))->toHaveCount(0)
+        ->and($document->query('//main//*[@aria-hidden="true" and contains(@class, "blur-[3px]")]'))->toHaveCount(1);
+});
+
+test('the official theme reopens the forgot password popup after a failed send', function () {
+    $response = $this->from(route('article.index'))
+        ->followingRedirects()
+        ->post(route('forgot.password.post'), ['official_form' => 'forgot', 'mail' => 'not-an-email']);
+
+    expect($response->getContent())->toContain("\$dispatch('open-modal', 'official-forgot')");
 });
