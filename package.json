@@ -6,6 +6,8 @@
         "build:atom": "vite build --config resources/themes/atom/vite.config.js && npm run build:housekeeping",
         "dev:dusk": "vite --config resources/themes/dusk/vite.config.js",
         "build:dusk": "vite build --config resources/themes/dusk/vite.config.js && npm run build:housekeeping",
+        "dev:official": "vite --config resources/themes/official/vite.config.js",
+        "build:official": "vite build --config resources/themes/official/vite.config.js && npm run build:housekeeping",
         "format": "prettier \"resources/**/*.{js,ts,vue,blade}\" --write",
         "build:housekeeping": "vite build --config resources/css/filament/housekeeping/vite.config.js",
         "api:generate": "node scripts/api/generate.mjs",

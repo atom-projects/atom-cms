@@ -35,7 +35,7 @@ test('the logo generator draws logos without html2canvas', function (string $the
         ->assertOk()
         ->assertSee('context.drawImage(', false)
         ->assertDontSee('html2canvas');
-})->with(['atom', 'dusk']);
+})->with(['atom', 'dusk', 'official']);
 
 test('guests are redirected off account pages', function () {
     $this->get(route('settings.account.show'))->assertRedirect();
