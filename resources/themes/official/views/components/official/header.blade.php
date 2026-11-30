@@ -4,7 +4,7 @@
         <div class="mx-auto max-w-[1200px] px-3">
             <div class="min-h-[41px] py-12 text-center min-[767px]:flex min-[767px]:max-h-[122px] min-[767px]:justify-end min-[767px]:py-1.5">
                 <a href="{{ route('welcome') }}" class="mx-auto flex h-[73px] w-[197px] min-w-[203px] items-center justify-center">
-                    <img src="{{ setting('cms_logo') }}" alt="{{ setting('hotel_name') }}" class="max-h-[74px] [image-rendering:pixelated]">
+                    <img src="{{ config('atom.official_logo') ?: setting('cms_logo') }}" alt="{{ setting('hotel_name') }}" class="max-h-[74px] [image-rendering:pixelated]">
                 </a>
 
                 <h2 class="font-ubuntu-condensed mx-auto my-6 max-w-[400px] text-center text-[32px] leading-[1.2] font-normal text-white uppercase [text-shadow:0_1px_rgba(0,0,0,0.3)] min-[767px]:m-auto">

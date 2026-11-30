@@ -178,3 +178,43 @@ test('the official theme reopens the forgot password popup after a failed send',
 
     expect($response->getContent())->toContain("\$dispatch('open-modal', 'official-forgot')");
 });
+
+test('the official theme keeps guests on a members page behind the login popup', function () {
+    $response = $this->get(route('me.show'))->assertUnauthorized();
+    $document = officialDocument($response->getContent());
+
+    expect($document->query('//*[@role="dialog" and @aria-label="Login"]//form[@action="' . route('login') . '"]'))->toHaveCount(1)
+        ->and($document->query('//main//*[@aria-hidden="true" and contains(@class, "blur-[3px]")]'))->toHaveCount(1)
+        ->and(session('url.intended'))->toBe(route('me.show'));
+});
+
+test('other themes still send guests on a members page to the login route', function () {
+    setSetting('theme', 'dusk');
+
+    $this->get(route('me.show'))->assertRedirect(route('login'));
+});
+
+test('members pages still answer JSON requests from guests with a plain 401', function () {
+    $this->getJson(route('me.show'))->assertUnauthorized()->assertJson(['message' => 'Unauthenticated.']);
+});
+
+test('logging in from the official login popup returns the guest to the members page', function () {
+    $user = User::factory()->create(['rank' => 1]);
+
+    $this->get(route('me.show'))->assertUnauthorized();
+
+    $this->post(route('login.store'), ['username' => $user->username, 'password' => 'password'])
+        ->assertRedirect(route('me.show'));
+});
+
+test('the official theme shows its own logo when one is configured', function (?string $logo, string $expected) {
+    setSetting('cms_logo', '/assets/images/hotel-logo.png');
+    config(['atom.official_logo' => $logo]);
+
+    $document = officialDocument($this->get(route('article.index'))->getContent());
+
+    expect($document->query('//header//img[@src="' . $expected . '"]'))->toHaveCount(1);
+})->with([
+    'configured' => ['/assets/images/official-logo.png', '/assets/images/official-logo.png'],
+    'not configured' => [null, '/assets/images/hotel-logo.png'],
+]);

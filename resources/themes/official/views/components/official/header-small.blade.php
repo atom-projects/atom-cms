@@ -3,7 +3,7 @@
 <header class="block bg-[#069]">
     <div class="relative z-[200] mx-auto flex min-h-[70px] max-w-[1200px] items-center px-3 min-[767px]:py-1.5">
         <a href="{{ route('welcome') }}" class="flex h-[46px] items-center min-[767px]:h-[73px]">
-            <img src="{{ setting('cms_logo') }}" alt="{{ setting('hotel_name') }}" class="max-h-[46px] [image-rendering:pixelated] min-[767px]:max-h-[74px]">
+            <img src="{{ config('atom.official_logo') ?: setting('cms_logo') }}" alt="{{ setting('hotel_name') }}" class="max-h-[46px] [image-rendering:pixelated] min-[767px]:max-h-[74px]">
         </a>
 
         @auth
