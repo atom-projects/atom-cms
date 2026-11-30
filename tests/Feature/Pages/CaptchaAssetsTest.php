@@ -24,7 +24,7 @@ test('captcha forms load the enabled google widget script once', function (strin
         ->assertSee('data-sitekey="google-test-site-key"', escape: false);
 
     expect(substr_count($response->getContent(), 'https://www.google.com/recaptcha/api.js'))->toBe(1);
-})->with(['atom', 'dusk'])->with(['register', 'settings.password.show']);
+})->with(['atom', 'dusk', 'official'])->with(['register', 'settings.password.show']);
 
 test('disabling google leaves turnstile available on registration forms', function (string $theme) {
     setSetting('theme', $theme);
@@ -37,4 +37,4 @@ test('disabling google leaves turnstile available on registration forms', functi
         ->assertDontSee('data-sitekey="google-test-site-key"', escape: false)
         ->assertSee('https://challenges.cloudflare.com/turnstile/v0/api.js', escape: false)
         ->assertSee('turnstile-test-site-key', escape: false);
-})->with(['atom', 'dusk']);
+})->with(['atom', 'dusk', 'official']);

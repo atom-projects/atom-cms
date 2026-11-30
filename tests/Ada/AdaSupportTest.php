@@ -328,7 +328,7 @@ test('ada renders staff cards with their rank details', function (string $theme)
         ->assertOk()
         ->assertSee([$staff[0]->username, $staff[1]->username])
         ->assertViewHas('employees', fn (Collection $positions): bool => $positions->flatMap->users->firstWhere('id', $staff[0]->id)?->permission?->rank_name === 'Moderator');
-})->with(['atom', 'dusk']);
+})->with(['atom', 'dusk', 'official']);
 
 test('ada role display fields render on an article page', function () {
     setSetting('theme', 'atom');
