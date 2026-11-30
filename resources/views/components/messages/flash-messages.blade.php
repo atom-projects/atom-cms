@@ -26,8 +26,10 @@
     x-on:toast.window="push($event.detail.title, $event.detail.icon)"
     @class([
         // Themes without a light mode render shared components in their dark variant.
-        'dark' => in_array(setting('theme'), ['dusk'], true),
+        'dark' => in_array(setting('theme'), ['dusk', 'official'], true),
         'pointer-events-none fixed right-4 top-4 z-[100] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2',
+        // The official header sits above z-index 100.
+        'z-[1100]!' => setting('theme') === 'official',
     ])
     role="status"
     aria-live="polite"
@@ -44,7 +46,8 @@
                 'toast-card pointer-events-auto relative flex items-start gap-3 overflow-hidden p-3 pr-9 shadow-lg',
                 // Match each theme's card anatomy.
                 'rounded-lg bg-[#2b303c]' => setting('theme') === 'dusk',
-                'rounded border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800' => setting('theme') !== 'dusk',
+                'rounded-[3px] border-2 border-l-[6px] border-[#2685bc] bg-[#0b6395] font-ubuntu shadow-[3px_3px_0_rgba(0,0,0,0.3)]!' => setting('theme') === 'official',
+                'rounded border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800' => ! in_array(setting('theme'), ['dusk', 'official'], true),
             ])
         >
             <template x-if="toast.icon === 'success'">

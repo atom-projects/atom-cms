@@ -56,4 +56,4 @@ it('loads the rank of Plus team members', function (string $theme) {
         ->assertOk()
         ->assertSee($member->username)
         ->assertViewHas('employees', fn (Collection $teams): bool => $teams->firstOrFail()->users->firstOrFail()->permission?->rank_name === 'Owner');
-})->with(['atom', 'dusk']);
+})->with(['atom', 'dusk', 'official']);

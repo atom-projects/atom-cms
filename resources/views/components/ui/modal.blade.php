@@ -23,6 +23,13 @@
             'title' => 'font-semibold text-gray-100',
             'body' => 'px-4 py-4',
         ],
+        'official' => [
+            'wrapper' => 'dark official-page font-ubuntu',
+            'panel' => 'rounded-[10px] border-[3px] border-solid border-[#2685bc] bg-[#006392] text-[#cfe8f5] shadow-[0_1px_2px_rgba(0,0,0,0.3)]',
+            'header' => 'rounded-[8px] bg-[#0e3955] px-4 py-2',
+            'title' => 'font-ubuntu-condensed text-2xl leading-[1.2] font-normal text-white [text-shadow:0_1px_#000]',
+            'body' => 'px-6 py-5',
+        ],
         default => [
             'wrapper' => '',
             'panel' => 'rounded bg-white shadow-sm dark:bg-gray-800',
