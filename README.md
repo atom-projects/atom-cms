@@ -16,7 +16,7 @@ A modern, community-driven website (CMS) for retro hotels, built with Laravel.
 
 ## About
 
-Atom CMS runs the website of your hotel: registration, login, news, shop and an admin panel (housekeeping). It has two themes, Atom and Dusk. It works with the Arcturus Morningstar 3.5.5 and Ada emulators.
+Atom CMS runs the website of your hotel: registration, login, news, shop and an admin panel (housekeeping). It has three themes: Atom, Dusk and Official. It works with the Arcturus Morningstar 3.5.5 and Ada emulators.
 
 ## Setup
 
@@ -53,6 +53,7 @@ See the [installation guide](docs/wiki/1.-Installing-Atom-CMS.md) for Windows, A
    npm ci
    npm run build:atom
    npm run build:dusk
+   npm run build:official
    php artisan config:clear
    php artisan migrate --force
    php artisan storage:link
