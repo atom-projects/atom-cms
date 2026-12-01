@@ -14,7 +14,7 @@
 
         @livewireStyles
         @livewireScriptConfig
-        @vite(['resources/themes/' .  setting('theme', 'dusk') . '/css/app.css', 'resources/themes/' .  setting('theme') . '/js/app.js'], 'build')
+        @vite(['resources/themes/' .  setting('theme', 'dusk') . '/css/app.css', 'resources/themes/' .  setting('theme') . '/js/app.js'], 'build/' . setting('theme'))
         <x-turnstile.scripts />
 
         <script src="{{ asset('/assets/js/dusk.js') }}"></script>
