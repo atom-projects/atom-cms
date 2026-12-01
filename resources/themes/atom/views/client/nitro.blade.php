@@ -13,7 +13,7 @@
 
     @livewireStyles
     @livewireScriptConfig
-    @vite(['resources/themes/' .  setting('theme') . '/css/app.css', 'resources/themes/' .  setting('theme') . '/js/app.js'], 'build')
+    @vite(['resources/themes/' .  setting('theme') . '/css/app.css', 'resources/themes/' .  setting('theme') . '/js/app.js'], 'build/' . setting('theme'))
 </head>
 
 <body class="h-full overflow-hidden overscroll-none bg-[#0e151c] p-0" id="nitro-client" data-client-shell

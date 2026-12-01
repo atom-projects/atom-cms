@@ -7,6 +7,7 @@ import autoprefixer from "autoprefixer";
 export default defineConfig({
     plugins: [
         laravel({
+            buildDirectory: "build/atom",
             input: [
                 path.resolve(__dirname, "css/app.css"),
                 path.resolve(__dirname, "js/app.js"),

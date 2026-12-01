@@ -15,7 +15,7 @@
 
         @livewireStyles
         @livewireScriptConfig
-        @vite(['resources/themes/official/css/app.css', 'resources/themes/official/js/app.js'], 'build')
+        @vite(['resources/themes/official/css/app.css', 'resources/themes/official/js/app.js'], 'build/official')
         <x-turnstile.scripts />
     </head>
     <body class="official-page font-ubuntu antialiased bg-[#0c3a65] text-base leading-[1.4] text-[#7ecaee] [font-synthesis:weight_style]">
