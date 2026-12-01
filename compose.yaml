@@ -29,7 +29,7 @@ services:
             - minio
             - mailpit
     mariadb:
-        image: 'mariadb:12.3.3-noble@sha256:dd9b303aed4f4890ed09f766d8ca9ddfd176c0c6f6267feff53b3192ec65a979'
+        image: 'mariadb:12.3.3-noble@sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3'
         ports:
             - '127.0.0.1:${FORWARD_DB_PORT:-3306}:3306'
         environment:
@@ -52,7 +52,7 @@ services:
             retries: 3
             timeout: 5s
     mariadb-ada:
-        image: 'mariadb:12.3.3-noble@sha256:dd9b303aed4f4890ed09f766d8ca9ddfd176c0c6f6267feff53b3192ec65a979'
+        image: 'mariadb:12.3.3-noble@sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3'
         ports:
             - '127.0.0.1:${FORWARD_ADA_DB_PORT:-3308}:3306'
         environment:
