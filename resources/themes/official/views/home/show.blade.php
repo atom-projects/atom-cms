@@ -182,38 +182,39 @@
         </div>
 
         {{-- Bag --}}
-        <div
-            x-show="showBag"
-            style="display: none"
-            x-on:keydown.escape.prevent.stop="showBag = false"
-            role="dialog"
-            aria-modal="true"
-            x-id="['bag-modal']"
-            :aria-labelledby="$id('bag-modal')"
-            class="official-page font-ubuntu fixed inset-0 z-[1050] overflow-y-auto text-base leading-[1.4] text-[#7ecaee]"
-        >
-            <div x-show="showBag" x-transition.opacity class="fixed inset-0 bg-[#0c3a65]/60 backdrop-blur-[3px]"></div>
+        <template x-teleport="body">
+            <div
+                x-show="showBag"
+                style="display: none"
+                x-on:keydown.escape.prevent.stop="showBag = false"
+                role="dialog"
+                aria-modal="true"
+                x-id="['bag-modal']"
+                :aria-labelledby="$id('bag-modal')"
+                class="official-page font-ubuntu fixed inset-0 z-[1050] overflow-y-auto text-base leading-[1.4] text-[#7ecaee]"
+            >
+                <div x-show="showBag" x-transition.opacity class="fixed inset-0 bg-[#0c3a65]/60 backdrop-blur-[3px]"></div>
 
-            <div x-show="showBag" x-transition x-on:click="showBag = false" class="relative flex min-h-screen items-center justify-center p-4">
-                <div x-on:click.stop x-trap.noscroll.inert="showBag" class="relative flex w-full max-w-[820px] flex-col overflow-hidden rounded-[10px] border-[3px] border-solid border-[#2685bc] bg-[#0b6395] text-white shadow-[0_1px_2px_rgba(0,0,0,0.3)]" style="max-height: 75vh">
-                    <div class="flex shrink-0 items-center gap-2 bg-[#0e3955] px-3 py-2" :id="$id('bag-modal')">
-                        <button type="button" class="cursor-pointer rounded-[5px] border-2 border-solid px-4 py-1.5 text-sm uppercase" :class="bagTab === 'inventory' ? @js($tones['blue']) : 'border-transparent bg-transparent text-[#7ecaee] hover:text-white'" @click="bagTab = 'inventory'; fetchInv()">{{ __('Inventory') }}</button>
-                        <button type="button" class="cursor-pointer rounded-[5px] border-2 border-solid px-4 py-1.5 text-sm uppercase" :class="bagTab === 'shop' ? @js($tones['yellow']) : 'border-transparent bg-transparent text-[#7ecaee] hover:text-white'" @click="bagTab = 'shop'; fetchShopCats(); fetchBalance()">{{ __('Shop') }}</button>
+                <div x-show="showBag" x-transition x-on:click="showBag = false" class="relative flex min-h-screen items-center justify-center p-4">
+                    <div x-on:click.stop x-trap.noscroll.inert="showBag" class="relative flex w-full max-w-[820px] flex-col overflow-hidden rounded-[10px] border-[3px] border-solid border-[#2685bc] bg-[#0b6395] text-white shadow-[0_1px_2px_rgba(0,0,0,0.3)]" style="max-height: 75vh">
+                        <div class="flex shrink-0 items-center gap-2 bg-[#0e3955] px-3 py-2" :id="$id('bag-modal')">
+                            <button type="button" class="cursor-pointer rounded-[5px] border-2 border-solid px-4 py-1.5 text-sm uppercase" :class="bagTab === 'inventory' ? @js($tones['blue']) : 'border-transparent bg-transparent text-[#7ecaee] hover:text-white'" @click="bagTab = 'inventory'; fetchInv()">{{ __('Inventory') }}</button>
+                            <button type="button" class="cursor-pointer rounded-[5px] border-2 border-solid px-4 py-1.5 text-sm uppercase" :class="bagTab === 'shop' ? @js($tones['yellow']) : 'border-transparent bg-transparent text-[#7ecaee] hover:text-white'" @click="bagTab = 'shop'; fetchShopCats(); fetchBalance()">{{ __('Shop') }}</button>
 
-                        <button
-                            type="button"
-                            class="official-sprite ml-auto block size-5 shrink-0 cursor-pointer border-0 bg-transparent p-0 [--sprite:-762px_-588px] [--sprite-2x:-152px_-508px]"
-                            aria-label="{{ __('Close') }}"
-                            @click="showBag = false"
-                        ></button>
-                    </div>
+                            <button
+                                type="button"
+                                class="official-sprite ml-auto block size-5 shrink-0 cursor-pointer border-0 bg-transparent p-0 [--sprite:-762px_-588px] [--sprite-2x:-152px_-508px]"
+                                aria-label="{{ __('Close') }}"
+                                @click="showBag = false"
+                            ></button>
+                        </div>
 
-                    <div class="flex min-h-0 flex-1">
-                        <template x-if="bagTab === 'inventory'">
-                            <div class="flex min-h-[300px] w-full min-w-0 flex-col min-[767px]:flex-row">
-                                <div class="flex shrink-0 gap-0.5 overflow-x-auto border-b border-solid border-[#2685bc] p-2 min-[767px]:w-44 min-[767px]:flex-col min-[767px]:border-r min-[767px]:border-b-0">
-                                    <template x-for="t in ['stickers', 'notes', 'widgets', 'backgrounds']" :key="t">
-                                        <button type="button" class="{{ $tab }}" :class="invTab === t ? 'bg-[#0f7dbc] text-white' : 'text-[#cfe8f5] hover:bg-[#0e3955]'" @click="invTab = t; invActive = null; invSelected = []; placeQty = 1" x-text="t"></button>
+                        <div class="flex min-h-0 flex-1">
+                            <template x-if="bagTab === 'inventory'">
+                                <div class="flex min-h-[300px] w-full min-w-0 flex-col min-[767px]:flex-row">
+                                    <div class="flex shrink-0 gap-0.5 overflow-x-auto border-b border-solid border-[#2685bc] p-2 min-[767px]:w-44 min-[767px]:flex-col min-[767px]:border-r min-[767px]:border-b-0">
+                                        <template x-for="t in ['stickers', 'notes', 'widgets', 'backgrounds']" :key="t">
+                                            <button type="button" class="{{ $tab }}" :class="invTab === t ? 'bg-[#0f7dbc] text-white' : 'text-[#cfe8f5] hover:bg-[#0e3955]'" @click="invTab = t; invActive = null; invSelected = []; placeQty = 1" x-text="t"></button>
                                     </template>
                                 </div>
 
@@ -389,44 +390,46 @@
                 </div>
             </div>
         </div>
+        </template>
 
         {{-- Confirm purchase --}}
-        <div
-            x-show="showConfirmModal"
-            style="display: none"
-            x-on:keydown.escape.prevent.stop="showConfirmModal = false"
-            role="dialog"
-            aria-modal="true"
-            x-id="['confirm-modal']"
-            :aria-labelledby="$id('confirm-modal')"
-            class="official-page font-ubuntu fixed inset-0 z-[1050] overflow-y-auto text-base leading-[1.4] text-[#7ecaee]"
-        >
-            <div x-show="showConfirmModal" x-transition x-on:click="showConfirmModal = false" class="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
-                <div x-show="showConfirmModal" x-transition.opacity class="fixed inset-0 bg-[#0c3a65]/60 backdrop-blur-[3px]"></div>
+        <template x-teleport="body">
+            <div
+                x-show="showConfirmModal"
+                style="display: none"
+                x-on:keydown.escape.prevent.stop="showConfirmModal = false"
+                role="dialog"
+                aria-modal="true"
+                x-id="['confirm-modal']"
+                :aria-labelledby="$id('confirm-modal')"
+                class="official-page font-ubuntu fixed inset-0 z-[1050] overflow-y-auto text-base leading-[1.4] text-[#7ecaee]"
+            >
+                <div x-show="showConfirmModal" x-transition x-on:click="showConfirmModal = false" class="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
+                    <div x-show="showConfirmModal" x-transition.opacity class="fixed inset-0 bg-[#0c3a65]/60 backdrop-blur-[3px]"></div>
 
-                <div x-on:click.stop x-trap.noscroll.inert="showConfirmModal" class="relative flex max-h-[85vh] w-full max-w-[500px] flex-col rounded-[10px] border-[3px] border-solid border-[#2685bc] bg-[#006392] pb-4 shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
-                    <button
-                        type="button"
-                        class="official-sprite absolute top-[11px] right-3 z-10 block size-5 cursor-pointer border-0 bg-transparent p-0 [--sprite:-762px_-588px] [--sprite-2x:-152px_-508px]"
-                        aria-label="{{ __('Close') }}"
-                        x-on:click="showConfirmModal = false"
-                    ></button>
+                    <div x-on:click.stop x-trap.noscroll.inert="showConfirmModal" class="relative flex max-h-[85vh] w-full max-w-[500px] flex-col rounded-[10px] border-[3px] border-solid border-[#2685bc] bg-[#006392] pb-4 shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
+                        <button
+                            type="button"
+                            class="official-sprite absolute top-[11px] right-3 z-10 block size-5 cursor-pointer border-0 bg-transparent p-0 [--sprite:-762px_-588px] [--sprite-2x:-152px_-508px]"
+                            aria-label="{{ __('Close') }}"
+                            x-on:click="showConfirmModal = false"
+                        ></button>
 
-                    <h3 class="font-ubuntu-condensed m-0 shrink-0 rounded-[8px] bg-[#0e3955] px-10 text-center text-2xl leading-[42px] font-normal text-white [text-shadow:0_1px_#000]" :id="$id('confirm-modal')" x-text="@js(__('Purchase :count item(s)')).replace(':count', confirmItems.length)"></h3>
+                        <h3 class="font-ubuntu-condensed m-0 shrink-0 rounded-[8px] bg-[#0e3955] px-10 text-center text-2xl leading-[42px] font-normal text-white [text-shadow:0_1px_#000]" :id="$id('confirm-modal')" x-text="@js(__('Purchase :count item(s)')).replace(':count', confirmItems.length)"></h3>
 
-                    <div class="mt-4 min-h-0 space-y-1 overflow-y-auto px-4">
-                        <template x-for="item in confirmItems" :key="item.id">
-                            <div class="flex items-center justify-between gap-2 border-b border-solid border-[#2685bc] py-1.5">
-                                <div class="flex min-w-0 items-center gap-2">
-                                    <img :src="img(item.image)" alt="" class="size-8 shrink-0 object-contain">
-                                    <span class="truncate text-sm text-white" x-text="item.name"></span>
+                        <div class="mt-4 min-h-0 space-y-1 overflow-y-auto px-4">
+                            <template x-for="item in confirmItems" :key="item.id">
+                                <div class="flex items-center justify-between gap-2 border-b border-solid border-[#2685bc] py-1.5">
+                                    <div class="flex min-w-0 items-center gap-2">
+                                        <img :src="img(item.image)" alt="" class="size-8 shrink-0 object-contain">
+                                        <span class="truncate text-sm text-white" x-text="item.name"></span>
+                                    </div>
+                                    <div class="flex shrink-0 items-center gap-1 text-white">
+                                        <span class="text-sm font-semibold" x-text="item.price"></span>
+                                        <img :src="currIcon(item.currency_type)" alt="" class="size-4">
+                                        <button x-show="confirmItems.length > 1" type="button" class="ml-1 cursor-pointer text-lg leading-none text-[#f37387] hover:text-white" aria-label="{{ __('Remove') }}" @click="confirmRemoveItem(item.id)">&times;</button>
+                                    </div>
                                 </div>
-                                <div class="flex shrink-0 items-center gap-1 text-white">
-                                    <span class="text-sm font-semibold" x-text="item.price"></span>
-                                    <img :src="currIcon(item.currency_type)" alt="" class="size-4">
-                                    <button x-show="confirmItems.length > 1" type="button" class="ml-1 cursor-pointer text-lg leading-none text-[#f37387] hover:text-white" aria-label="{{ __('Remove') }}" @click="confirmRemoveItem(item.id)">&times;</button>
-                                </div>
-                            </div>
                         </template>
                     </div>
 
@@ -455,6 +458,7 @@
                 </div>
             </div>
         </div>
+        </template>
 
         <div
             x-show="toast"
