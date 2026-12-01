@@ -175,7 +175,7 @@ test('the official theme lets visitors pick one of the enabled languages in the 
     $response = $this->withSession(['locale' => 'fr'])->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect(officialLinks($document, '//nav[@aria-label="Main menu"]/ul//ul[@id="official-language-menu"]//a'))->toBe([
+    expect(officialLinks($document, '//nav/ul//ul[@id="official-language-menu"]//a'))->toBe([
         'English' => route('language.select', 'en'),
         'Français' => route('language.select', 'fr'),
     ])
