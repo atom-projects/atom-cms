@@ -65,41 +65,43 @@
     </div>
 
     @if ($showModal)
-        <div class="official-page font-ubuntu fixed inset-0 z-[1050] flex items-center justify-center overflow-auto bg-[#0c3a65]/90 p-3 text-base leading-[1.4] text-[#7ecaee]" wire:click.self="closeModal">
-            <div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="reaction-dialog-title"
-                class="relative w-full max-w-[500px] rounded-[10px] border-[3px] border-solid border-[#2685bc] bg-[#006392] pb-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
-            >
-                <h2 id="reaction-dialog-title" class="font-ubuntu-condensed m-0 rounded-[8px] bg-[#0e3955] px-10 text-center text-2xl leading-[42px] font-normal text-white [text-shadow:0_1px_#000]">
-                    {{ __('Insert Reaction') }}
-                </h2>
+        @teleport('body')
+            <div class="official-page font-ubuntu fixed inset-0 z-[1050] flex items-center justify-center overflow-auto bg-[#0c3a65]/90 p-3 text-base leading-[1.4] text-[#7ecaee]" wire:click.self="closeModal">
+                <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="reaction-dialog-title"
+                    class="relative w-full max-w-[500px] rounded-[10px] border-[3px] border-solid border-[#2685bc] bg-[#006392] pb-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+                >
+                    <h2 id="reaction-dialog-title" class="font-ubuntu-condensed m-0 rounded-[8px] bg-[#0e3955] px-10 text-center text-2xl leading-[42px] font-normal text-white [text-shadow:0_1px_#000]">
+                        {{ __('Insert Reaction') }}
+                    </h2>
 
-                <button
-                    type="button"
-                    class="official-sprite absolute top-[11px] right-3 block size-5 cursor-pointer border-0 bg-transparent p-0 [--sprite:-762px_-588px] [--sprite-2x:-152px_-508px]"
-                    aria-label="{{ __('Close') }}"
-                    wire:click="closeModal"
-                ></button>
+                    <button
+                        type="button"
+                        class="official-sprite absolute top-[11px] right-3 block size-5 cursor-pointer border-0 bg-transparent p-0 [--sprite:-762px_-588px] [--sprite-2x:-152px_-508px]"
+                        aria-label="{{ __('Close') }}"
+                        wire:click="closeModal"
+                    ></button>
 
-                <div class="flex flex-wrap justify-center gap-3 px-6 py-6">
-                    @forelse ($availableReactions as $reaction)
-                        <button
-                            type="button"
-                            class="flex size-12 cursor-pointer items-center justify-center rounded-[6px] border-2 border-solid border-[#2685bc] bg-[#0b6395] p-0 shadow-[0_2px_0_0_rgba(0,0,0,0.3)] hover:bg-[#2a9cde] active:translate-y-0.5 active:shadow-none disabled:opacity-40"
-                            wire:click="toggleReaction('{{ $reaction }}')"
-                            x-on:click="$wire.closeModal()"
-                            wire:loading.attr="disabled"
-                            wire:key="available-reaction-{{ $reaction }}"
-                        >
-                            <img src="/assets/images/icons/reactions/{{ $reaction }}.png" alt="{{ $reaction }}">
-                        </button>
-                    @empty
-                        <p class="m-0 text-center">{{ __('You have used every reaction on this article.') }}</p>
-                    @endforelse
+                    <div class="flex flex-wrap justify-center gap-3 px-6 py-6">
+                        @forelse ($availableReactions as $reaction)
+                            <button
+                                type="button"
+                                class="flex size-12 cursor-pointer items-center justify-center rounded-[6px] border-2 border-solid border-[#2685bc] bg-[#0b6395] p-0 shadow-[0_2px_0_0_rgba(0,0,0,0.3)] hover:bg-[#2a9cde] active:translate-y-0.5 active:shadow-none disabled:opacity-40"
+                                wire:click="toggleReaction('{{ $reaction }}')"
+                                x-on:click="$wire.closeModal()"
+                                wire:loading.attr="disabled"
+                                wire:key="available-reaction-{{ $reaction }}"
+                            >
+                                <img src="/assets/images/icons/reactions/{{ $reaction }}.png" alt="{{ $reaction }}">
+                            </button>
+                        @empty
+                            <p class="m-0 text-center">{{ __('You have used every reaction on this article.') }}</p>
+                        @endforelse
+                    </div>
                 </div>
             </div>
-        </div>
+        @endteleport
     @endif
 </div>
