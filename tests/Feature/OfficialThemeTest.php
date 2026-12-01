@@ -35,7 +35,7 @@ test('the official theme gives guests the main menu and a login popup', function
     $response = $this->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect(officialLinks($document, '//nav[@aria-label="Main menu"]//a[not(contains(@href, "/language/"))]'))->toBe([
+    expect(officialLinks($document, '//nav[@aria-label="Main menu"]/ul//a[not(contains(@href, "/language/"))]'))->toBe([
         'Home' => route('welcome'),
         'Community' => route('article.index'),
         'Shop' => route('shop.index'),
@@ -60,7 +60,7 @@ test('the official theme gives members a personal menu and one protected logout 
     $response = $this->actingAs($user)->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect(officialLinks($document, '//nav[@aria-label="Main menu"]//a[not(contains(@href, "/language/"))]'))->toBe([
+    expect(officialLinks($document, '//nav[@aria-label="Main menu"]/ul//a[not(contains(@href, "/language/"))]'))->toBe([
         'Home' => route('me.show'),
         'Community' => route('article.index'),
         'Shop' => route('shop.index'),
@@ -90,7 +90,7 @@ test('the official theme shows the app button only when the AIR client is enable
     $response = $this->actingAs(User::factory()->create())->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect($document->query('//nav[@aria-label="Main menu"]//a[@href="' . route('air-client') . '"]'))->toHaveCount($enabled ? 1 : 0);
+    expect($document->query('//nav[@aria-label="Main menu"]/ul//a[@href="' . route('air-client') . '"]'))->toHaveCount($enabled ? 1 : 0);
 })->with([
     'enabled' => [true],
     'disabled' => [false],
@@ -99,7 +99,7 @@ test('the official theme shows the app button only when the AIR client is enable
 test('the official theme marks the menu entry that owns the page', function (string $route, string $label) {
     $response = $this->actingAs(User::factory()->create())->get(route($route))->assertOk();
     $document = officialDocument($response->getContent());
-    $current = $document->query('//nav[@aria-label="Main menu"]//a[@aria-current="page"]');
+    $current = $document->query('//nav[@aria-label="Main menu"]/ul//a[@aria-current="page"]');
 
     expect($current)->toHaveCount(1)
         ->and(trim($current->item(0)->textContent))->toBe($label);
@@ -150,13 +150,32 @@ test('the official theme marks its pages and loads its own fonts', function () {
         ->toContain('assets/official/fonts/UbuntuRegular-latin.woff2');
 });
 
+test('the official theme gives phones a sidebar with the menu, the client and the languages', function () {
+    $user = User::factory()->create(['rank' => 1]);
+
+    $response = $this->actingAs($user)->get(route('article.index'))->assertOk();
+    $document = officialDocument($response->getContent());
+    $sidebar = '//*[@id="official-mobile-menu"]';
+
+    expect($document->query('//nav[@aria-label="Main menu"]//button[@aria-controls="official-mobile-menu"]'))->toHaveCount(1)
+        ->and(officialLinks($document, $sidebar . '/ul//a'))->toBe([
+            'Home' => route('me.show'),
+            'Community' => route('article.index'),
+            'Shop' => route('shop.index'),
+            'Help center' => route('help-center.index'),
+            'Leaderboard' => route('leaderboard.index'),
+        ])
+        ->and($document->query($sidebar . '//a[@href="' . route('nitro-client') . '"]'))->toHaveCount(1)
+        ->and($document->query($sidebar . '//ul[@aria-label="Language"]//a[contains(@href, "/language/")]')->length)->toBeGreaterThan(1);
+});
+
 test('the official theme lets visitors pick one of the enabled languages in the menu bar', function () {
     WebsiteLanguage::query()->whereNotIn('country_code', ['en', 'fr'])->delete();
 
     $response = $this->withSession(['locale' => 'fr'])->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect(officialLinks($document, '//nav[@aria-label="Main menu"]//ul[@id="official-language-menu"]//a'))->toBe([
+    expect(officialLinks($document, '//nav/ul//ul[@id="official-language-menu"]//a'))->toBe([
         'English' => route('language.select', 'en'),
         'Français' => route('language.select', 'fr'),
     ])

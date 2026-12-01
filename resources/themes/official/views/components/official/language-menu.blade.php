@@ -1,3 +1,5 @@
+@props(['list' => false])
+
 @php
     // Each language is shown in its own language, so visitors can find theirs on any page.
     $names = [
@@ -9,7 +11,28 @@
         ->mapWithKeys(fn ($language) => [$language->country_code => $names[$language->country_code] ?? $language->language]);
 @endphp
 
-@if ($languages->count() > 1)
+@if ($languages->count() > 1 && $list)
+    <ul {{ $attributes->class(['m-0 list-none p-0']) }} aria-label="{{ __('Language') }}">
+        @foreach ($languages as $code => $name)
+            @php($active = $code === app()->getLocale())
+            <li>
+                <a
+                    href="{{ route('language.select', $code) }}"
+                    lang="{{ ['se' => 'sv', 'br' => 'pt-BR'][$code] ?? $code }}"
+                    @if ($active) aria-current="true" @endif
+                    @class([
+                        'font-ubuntu-condensed flex items-center gap-3 px-5 py-2 text-base leading-[22px] uppercase hover:bg-black/5',
+                        'text-[#09c]' => $active,
+                        'text-[#036]' => ! $active,
+                    ])
+                >
+                    <img src="/assets/images/icons/flags/{{ $code }}.png" alt="" class="block h-auto shrink-0">
+                    {{ $name }}
+                </a>
+            </li>
+        @endforeach
+    </ul>
+@elseif ($languages->count() > 1)
     <div
         {{ $attributes->class(['relative']) }}
         x-data="{ open: false }"
