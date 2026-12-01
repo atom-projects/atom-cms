@@ -156,11 +156,11 @@ test('the official theme lets visitors pick one of the enabled languages in the 
     $response = $this->withSession(['locale' => 'fr'])->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect(officialLinks($document, '//footer//ul[@aria-label="Language"]//a'))->toBe([
+    expect(officialLinks($document, '//footer//a[contains(@href, "/language/")]'))->toBe([
         'English' => route('language.select', 'en'),
         'French' => route('language.select', 'fr'),
     ])
-        ->and($document->query('//footer//ul[@aria-label="Language"]//a[@aria-current="true"]')->item(0)?->textContent)->toContain('French');
+        ->and($document->query('//footer//a[contains(@href, "/language/") and @aria-current="true"]')->item(0)?->textContent)->toContain('French');
 });
 
 test('the official theme gives guests a forgot password popup', function () {
