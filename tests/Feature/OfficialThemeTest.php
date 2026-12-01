@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Miscellaneous\WebsiteLanguage;
 use App\Models\Miscellaneous\WebsitePermission;
 use App\Models\User;
 use App\Services\PermissionsService;
@@ -147,6 +148,19 @@ test('the official theme marks its pages and loads its own fonts', function () {
     expect($response->getContent())
         ->toContain('data-theme="official"')
         ->toContain('assets/official/fonts/UbuntuRegular-latin.woff2');
+});
+
+test('the official theme lets visitors pick one of the enabled languages in the footer', function () {
+    WebsiteLanguage::query()->whereNotIn('country_code', ['en', 'fr'])->delete();
+
+    $response = $this->withSession(['locale' => 'fr'])->get(route('article.index'))->assertOk();
+    $document = officialDocument($response->getContent());
+
+    expect(officialLinks($document, '//footer//ul[@aria-label="Language"]//a'))->toBe([
+        'English' => route('language.select', 'en'),
+        'French' => route('language.select', 'fr'),
+    ])
+        ->and($document->query('//footer//ul[@aria-label="Language"]//a[@aria-current="true"]')->item(0)?->textContent)->toContain('French');
 });
 
 test('the official theme gives guests a forgot password popup', function () {
