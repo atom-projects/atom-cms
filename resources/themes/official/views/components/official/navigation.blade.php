@@ -64,5 +64,9 @@
                 </a>
             </li>
         @endauth
+
+        <li class="px-1.5">
+            <x-official.language-menu />
+        </li>
     </ul>
 </nav>

@@ -35,7 +35,7 @@ test('the official theme gives guests the main menu and a login popup', function
     $response = $this->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect(officialLinks($document, '//nav[@aria-label="Main menu"]//a'))->toBe([
+    expect(officialLinks($document, '//nav[@aria-label="Main menu"]//a[not(contains(@href, "/language/"))]'))->toBe([
         'Home' => route('welcome'),
         'Community' => route('article.index'),
         'Shop' => route('shop.index'),
@@ -60,7 +60,7 @@ test('the official theme gives members a personal menu and one protected logout 
     $response = $this->actingAs($user)->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect(officialLinks($document, '//nav[@aria-label="Main menu"]//a'))->toBe([
+    expect(officialLinks($document, '//nav[@aria-label="Main menu"]//a[not(contains(@href, "/language/"))]'))->toBe([
         'Home' => route('me.show'),
         'Community' => route('article.index'),
         'Shop' => route('shop.index'),
@@ -150,17 +150,18 @@ test('the official theme marks its pages and loads its own fonts', function () {
         ->toContain('assets/official/fonts/UbuntuRegular-latin.woff2');
 });
 
-test('the official theme lets visitors pick one of the enabled languages in the footer', function () {
+test('the official theme lets visitors pick one of the enabled languages in the menu bar', function () {
     WebsiteLanguage::query()->whereNotIn('country_code', ['en', 'fr'])->delete();
 
     $response = $this->withSession(['locale' => 'fr'])->get(route('article.index'))->assertOk();
     $document = officialDocument($response->getContent());
 
-    expect(officialLinks($document, '//footer//a[contains(@href, "/language/")]'))->toBe([
+    expect(officialLinks($document, '//nav[@aria-label="Main menu"]//ul[@id="official-language-menu"]//a'))->toBe([
         'English' => route('language.select', 'en'),
-        'French' => route('language.select', 'fr'),
+        'Français' => route('language.select', 'fr'),
     ])
-        ->and($document->query('//footer//a[contains(@href, "/language/") and @aria-current="true"]')->item(0)?->textContent)->toContain('French');
+        ->and($document->query('//ul[@id="official-language-menu"]//a[@aria-current="true"]')->item(0)?->textContent)->toContain('Français')
+        ->and($document->query('//footer//a[contains(@href, "/language/")]'))->toHaveCount(0);
 });
 
 test('the official theme gives guests a forgot password popup', function () {
