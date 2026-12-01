@@ -6,8 +6,6 @@
         [__('Leaderboard'), route('leaderboard.index')],
         [__('Shop'), route('shop.index')],
     ];
-
-    $languages = \App\Models\Miscellaneous\WebsiteLanguage::query()->get(['language', 'country_code']);
 @endphp
 
 <footer class="block bg-[#001726] py-3">
@@ -20,25 +18,6 @@
                     </li>
                 @endforeach
             </ul>
-
-            @if ($languages->count() > 1)
-                <ul aria-label="{{ __('Language') }}" class="m-0 mt-[0.75em] flex list-none flex-wrap justify-center gap-2 p-0 min-[767px]:justify-start">
-                    @foreach ($languages as $language)
-                        @php($current = $language->country_code === app()->getLocale())
-                        <li>
-                            <a
-                                href="{{ route('language.select', $language->country_code) }}"
-                                title="{{ $language->language }}"
-                                @if ($current) aria-current="true" @endif
-                                @class(['flex rounded-[2px] p-[3px]', 'bg-[#1e4a6b]' => $current, 'opacity-60 hover:opacity-100' => ! $current])
-                            >
-                                <img src="/assets/images/icons/flags/{{ $language->country_code }}.png" alt="" class="block h-auto">
-                                <span class="sr-only">{{ $language->language }}</span>
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            @endif
 
             <div class="m-0 mt-[0.75em] text-xs leading-[1.4] text-[#425c73]">
                 <button
