@@ -53,7 +53,7 @@
     <template x-teleport="body">
         <div
             x-show="open"
-            class="{{ $skin['wrapper'] }} fixed inset-0 z-[90] flex items-end justify-center p-4 sm:items-center"
+            class="{{ $skin['wrapper'] }} fixed inset-0 z-[1050] flex items-end justify-center p-4 sm:items-center"
             style="display: none"
             role="dialog"
             aria-modal="true"
