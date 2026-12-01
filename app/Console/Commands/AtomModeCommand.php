@@ -82,8 +82,9 @@ class AtomModeCommand extends Command
                 throw $exception;
             }
             $this->info('Configuration saved. Restart queue workers and persistent application servers through your deployment process.');
-            if ($values['ATOM_MODE'] === 'full' && ! is_file(public_path('build/manifest.json'))) {
-                $this->warn('Public assets are missing. Run npm run build:' . (setting('theme') ?: 'atom'));
+            $theme = setting('theme') ?: 'atom';
+            if ($values['ATOM_MODE'] === 'full' && ! is_file(public_path("build/{$theme}/manifest.json"))) {
+                $this->warn("Public assets are missing. Run npm run build:{$theme}");
             }
             if (! is_file(public_path('build-housekeeping/manifest.json'))) {
                 $this->warn('Housekeeping assets are missing. Run npm run build:housekeeping.');

@@ -21,7 +21,7 @@
 
         @livewireStyles
         @livewireScriptConfig
-        @vite(['resources/themes/' . setting('theme') . '/css/app.css', 'resources/themes/' . setting('theme') . '/js/app.js'], 'build')
+        @vite(['resources/themes/' . setting('theme') . '/css/app.css', 'resources/themes/' . setting('theme') . '/js/app.js'], 'build/' . setting('theme'))
     </head>
     <body class="official-page font-ubuntu antialiased bg-[#0c3a65] text-base leading-[1.4] text-[#7ecaee] [font-synthesis:weight_style]">
         <div class="flex min-h-screen min-w-[320px] flex-col">
