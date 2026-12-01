@@ -304,6 +304,43 @@ img {
     color: #53b2f8;
 }
 
+#article-content :is(p, ul, ol) {
+    margin: 0 0 1rem;
+}
+
+#article-content :is(h2, h3, h4) {
+    margin: 1.5rem 0 0.5rem;
+    font-weight: 700;
+}
+
+#article-content h2 {
+    font-size: 1.375rem;
+}
+
+#article-content h3 {
+    font-size: 1.125rem;
+}
+
+#article-content :is(ul, ol) {
+    padding-left: 1.5rem;
+}
+
+#article-content ul {
+    list-style: disc;
+}
+
+#article-content ol {
+    list-style: decimal;
+}
+
+#article-content > :first-child {
+    margin-top: 0;
+}
+
+#article-content > :last-child {
+    margin-bottom: 0;
+}
+
 .badge-drawer-button {
     background-image: linear-gradient(to bottom, #f2f2f3 51%, #d9d8d8 49%);
     box-shadow: inset 0 0 0px 2px #d9d9d9;
