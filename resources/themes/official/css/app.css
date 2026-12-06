@@ -291,8 +291,9 @@ html[data-theme="official"] [aria-labelledby="install-guide-title"] ol svg {
   color: #ffffff;
 }
 
-/* Keep the page from shifting sideways when a popup hides the scrollbar. */
-html[data-theme="official"] {
+/* Keep the page from shifting sideways when a popup hides the scrollbar.
+   The game client never scrolls, so a gutter there shows as an empty bar. */
+html[data-theme="official"]:not(:has(> body[data-client-shell])) {
   scrollbar-gutter: stable;
 }
 
