@@ -1,7 +1,8 @@
 // Offers "add to Home Screen" with the same rules as the Nuxt frontend.
 //
 // Platforms:
-// - android: the browser offers a one tap install.
+// - android: the browser offers a one tap install, or the guide shows the browser menu steps until it does.
+// - android-in-app: an app's built-in browser, which cannot install; the player must open Chrome.
 // - ios-safari: Safari, installed through the Share menu.
 // - ios-browser: Chrome, Edge or Firefox on iOS, which also have Add to Home Screen in their Share menu.
 // - ios-in-app: an app's built-in browser, which cannot install; the player must open Safari.
@@ -59,7 +60,9 @@ function detectPlatform() {
     const agent = navigator.userAgent;
 
     if (/Android/i.test(agent)) {
-        return "android";
+        return /; wv\)|FBAN|FBAV|Instagram|Line\//.test(agent)
+            ? "android-in-app"
+            : "android";
     }
 
     if (!/iPhone|iPod/.test(agent) && !isIPad()) {
@@ -98,11 +101,24 @@ const device = {
 };
 
 function isVisible() {
-    if (!device.platform || state.dismissed || state.installed) {
-        return false;
-    }
+    return (
+        window.isSecureContext &&
+        device.platform !== null &&
+        !state.dismissed &&
+        !state.installed
+    );
+}
 
-    return device.platform !== "android" || state.installEvent !== null;
+function canInstallInOneTap() {
+    return device.platform === "android" && state.installEvent !== null;
+}
+
+function isAndroid() {
+    return device.platform?.startsWith("android") === true;
+}
+
+function isInAppBrowser() {
+    return device.platform?.endsWith("-in-app") === true;
 }
 
 function renderAll() {
@@ -175,6 +191,7 @@ function bindPrompt(root) {
     const arrow = guide.querySelector("[data-install-arrow]");
     const closeButton = guide.querySelector("[data-install-close]");
     const copyLabels = guide.querySelectorAll("[data-install-copy-label]");
+    const actionLabels = root.querySelectorAll("[data-install-label]");
     let guideOpen = false;
 
     const render = () => {
@@ -183,6 +200,11 @@ function bindPrompt(root) {
         root.hidden = !visible;
         banner.hidden = !visible || guideOpen;
         guide.hidden = !visible || !guideOpen;
+        showOnly(
+            actionLabels,
+            "data-install-label",
+            canInstallInOneTap() ? "install" : "guide",
+        );
     };
 
     const setGuideOpen = (open) => {
@@ -190,7 +212,7 @@ function bindPrompt(root) {
         render();
     };
 
-    const iPhone = device.platform !== "android" && !device.iPad;
+    const iPhone = !isAndroid() && !device.iPad;
     section.classList.add(...GUIDE_POSITIONS[iPhone ? "phone" : "wide"]);
 
     const arrowAt = arrowPosition();
@@ -200,19 +222,21 @@ function bindPrompt(root) {
     }
 
     showOnly(
-        root.querySelectorAll("[data-install-label]"),
-        "data-install-label",
-        device.platform === "android" ? "install" : "guide",
-    );
-    showOnly(
         guide.querySelectorAll("[data-install-share]"),
         "data-install-share",
         shareStep(),
     );
-    guide.querySelector("[data-install-in-app]").hidden =
-        device.platform !== "ios-in-app";
-    guide.querySelector("[data-install-steps]").hidden =
-        device.platform === "ios-in-app";
+    guide.querySelector("[data-install-in-app]").hidden = !isInAppBrowser();
+    showOnly(
+        guide.querySelectorAll("[data-install-system]"),
+        "data-install-system",
+        isAndroid() ? "android" : "ios",
+    );
+    showOnly(
+        guide.querySelectorAll("[data-install-steps]"),
+        "data-install-steps",
+        isInAppBrowser() ? "none" : isAndroid() ? "android" : "ios",
+    );
     guide.querySelector("[data-install-browser-hint]").hidden =
         device.platform !== "ios-browser";
 
@@ -224,7 +248,7 @@ function bindPrompt(root) {
     root.querySelector("[data-install-action]").addEventListener(
         "click",
         () => {
-            if (device.platform === "android") {
+            if (canInstallInOneTap()) {
                 install();
 
                 return;
