@@ -22,7 +22,7 @@
 
                 <x-form.input name="search" :value="old('search', $searchTerm)" :placeholder="__('Search for a rare')" aria-label="{{ __('Search for a rare') }}" maxlength="255" />
 
-                @if (setting('google_recaptcha_enabled') || setting('cloudflare_turnstile_enabled') === '1')
+                @if (\App\Support\Captcha::anyEnabled())
                     <x-site-captchas classes="mt-0" />
                 @endif
 

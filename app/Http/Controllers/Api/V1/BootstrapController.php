@@ -15,6 +15,7 @@ use App\Services\HousekeepingPermissionsService;
 use App\Services\InstallationService;
 use App\Services\PermissionsService;
 use App\Services\User\UserApiService;
+use App\Support\Captcha;
 use App\Support\PaypalConfiguration;
 use App\Support\StorefrontMoney;
 use Illuminate\Http\JsonResponse;
@@ -60,7 +61,7 @@ class BootstrapController extends Controller
             'discord_widget_id' => setting('discord_widget_id'),
             'tinymce_api_key' => setting('tinymce_api_key'),
             'viewer' => $viewer, 'housekeeping_url' => url('housekeeping'),
-            'captcha' => ['recaptcha_enabled' => (bool) setting('google_recaptcha_enabled'), 'recaptcha_site_key' => config('habbo.site.recaptcha_site_key'), 'turnstile_enabled' => (bool) setting('cloudflare_turnstile_enabled'), 'turnstile_site_key' => config('turnstile.turnstile_site_key')],
+            'captcha' => ['recaptcha_enabled' => Captcha::recaptchaEnabled(), 'recaptcha_site_key' => config('habbo.site.recaptcha_site_key'), 'turnstile_enabled' => Captcha::turnstileEnabled(), 'turnstile_site_key' => config('services.turnstile.key')],
             'hotel_name' => setting('hotel_name', config('app.name')), 'hotel_description' => setting('hotel_description', ''),
             'mode' => config('atom.mode', 'full'), 'installed' => $installed,
             'maintenance' => setting('maintenance_enabled') === '1',

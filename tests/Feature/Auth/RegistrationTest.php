@@ -162,7 +162,7 @@ test('the register routes follow the fortify naming convention', function () {
 test('an enabled turnstile rejects a missing captcha token with a validation error', function () {
     installHotel();
     setSetting('cloudflare_turnstile_enabled', '1');
-    config()->set('turnstile.turnstile_secret_key', 'test-secret');
+    config(['services.turnstile.key' => 'test-site-key', 'services.turnstile.secret' => 'test-secret']);
 
     register()->assertSessionHasErrors('cf-turnstile-response');
 
@@ -183,7 +183,7 @@ test('a disabled turnstile never blocks registration', function () {
 test('an enabled turnstile without configured keys does not block registration', function () {
     installHotel();
     setSetting('cloudflare_turnstile_enabled', '1');
-    config()->set('turnstile.turnstile_secret_key', null);
+    config(['services.turnstile.key' => 'test-site-key', 'services.turnstile.secret' => null]);
 
     register()->assertRedirect(RouteServiceProvider::HOME);
 
@@ -193,6 +193,7 @@ test('an enabled turnstile without configured keys does not block registration',
 test('enabled recaptcha rejects missing or malformed registration tokens without making a verification request', function (array $input) {
     installHotel();
     setSetting('google_recaptcha_enabled', '1');
+    config(['habbo.site.recaptcha_site_key' => 'test-site-key', 'habbo.site.recaptcha_secret_key' => 'test-secret']);
     Http::preventStrayRequests();
 
     register($input)->assertSessionHasErrors('g-recaptcha-response');
@@ -209,7 +210,7 @@ test('enabled recaptcha rejects missing or malformed registration tokens without
 test('a verified recaptcha allows registration', function () {
     installHotel();
     setSetting('google_recaptcha_enabled', '1');
-    config()->set('habbo.site.recaptcha_secret_key', 'test-secret');
+    config(['habbo.site.recaptcha_site_key' => 'test-site-key', 'habbo.site.recaptcha_secret_key' => 'test-secret']);
     Http::fake(['www.google.com/recaptcha/api/siteverify' => Http::response(['success' => true])]);
 
     register(['g-recaptcha-response' => 'verified-token'])->assertRedirect(RouteServiceProvider::HOME);
@@ -223,6 +224,7 @@ test('a verified recaptcha allows registration', function () {
 test('a rejected recaptcha prevents registration', function () {
     installHotel();
     setSetting('google_recaptcha_enabled', '1');
+    config(['habbo.site.recaptcha_site_key' => 'test-site-key', 'habbo.site.recaptcha_secret_key' => 'test-secret']);
     Http::fake(['www.google.com/recaptcha/api/siteverify' => Http::response(['success' => false])]);
 
     register(['g-recaptcha-response' => 'rejected-token'])->assertSessionHasErrors('g-recaptcha-response');

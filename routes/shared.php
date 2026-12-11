@@ -11,14 +11,14 @@ use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::middleware(['guest', 'maintenance', 'check.ban'])->group(function () {
     Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:6,1')->name('register.store');
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'submitForgetPassword'])->middleware(['throttle:6,1', 'throttle:password-reset-links'])->name('forgot.password.post');
-    Route::post('/reset-password/{token}', [ForgotPasswordController::class, 'submitResetPassword'])->middleware('throttle:6,1')->name('reset.password.post');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'submitForgetPassword'])->middleware(['throttle:6,1', 'captcha'])->name('forgot.password.post');
+    Route::post('/reset-password/{token}', [ForgotPasswordController::class, 'submitResetPassword'])->middleware(['throttle:6,1', 'captcha'])->name('reset.password.post');
 });
 
 Route::middleware(['auth', 'maintenance', 'check.ban', 'throttle:two-factor-settings'])
     ->prefix('user/settings')->group(function () {
         Route::post('/two-factor-authentication', [TwoFactorAuthenticationController::class, 'store'])->middleware('throttle:current-password')->name('user.two-factor.enable');
-        Route::post('/two-factor-authentication/confirm', [TwoFactorAuthenticationController::class, 'verify'])->name('two-factor.verify');
+        Route::post('/two-factor-authentication/confirm', [TwoFactorAuthenticationController::class, 'verify'])->middleware('captcha')->name('two-factor.verify');
         Route::delete('/two-factor-authentication', [TwoFactorAuthenticationController::class, 'destroy'])->middleware('throttle:current-password')->name('user.two-factor.disable');
     });
 

@@ -3,9 +3,8 @@
 namespace App\Http\Requests;
 
 use App\Actions\Fortify\Rules\PasswordValidationRules;
-use App\Rules\CloudflareTurnstileRule;
 use App\Rules\CurrentPasswordRule;
-use App\Rules\GoogleRecaptchaRule;
+use App\Support\Captcha;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PasswordSettingsFormRequest extends FormRequest
@@ -18,8 +17,7 @@ class PasswordSettingsFormRequest extends FormRequest
         return [
             'current_password' => ['required', 'string', new CurrentPasswordRule],
             'password' => $this->passwordRules(),
-            'g-recaptcha-response' => [new GoogleRecaptchaRule],
-            'cf-turnstile-response' => [new CloudflareTurnstileRule],
+            ...Captcha::rules(),
         ];
     }
 }

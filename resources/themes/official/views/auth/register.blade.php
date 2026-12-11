@@ -228,7 +228,7 @@
 
         <input type="hidden" name="referral_code" value="{{ $referral_code }}">
 
-        @if (setting('google_recaptcha_enabled') || setting('cloudflare_turnstile_enabled') === '1')
+        @if (\App\Support\Captcha::anyEnabled())
             <div class="mt-6 px-3">
                 <x-site-captchas classes="mt-0!" />
             </div>

@@ -140,10 +140,6 @@
             @endif
         @endguest
 
-        @if (setting('google_recaptcha_enabled'))
-            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-        @endif
-
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+        <x-captcha.scripts />
     </body>
 </html>
