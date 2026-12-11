@@ -38,7 +38,7 @@
                 <p class="m-0 text-sm leading-[1.4] text-[#ff9598]" role="alert">{{ $message }}</p>
             @enderror
 
-            @if (setting('google_recaptcha_enabled') || setting('cloudflare_turnstile_enabled'))
+            @if (\App\Support\Captcha::anyEnabled())
                 <x-site-captchas />
             @endif
 

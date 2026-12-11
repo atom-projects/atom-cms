@@ -36,7 +36,7 @@
                 />
             </x-official.account.fieldset>
 
-            @if (setting('google_recaptcha_enabled') || setting('cloudflare_turnstile_enabled') === '1')
+            @if (\App\Support\Captcha::anyEnabled())
                 <div class="my-3 px-3 [&>div]:mt-0">
                     <x-site-captchas />
                 </div>

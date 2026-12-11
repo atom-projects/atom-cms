@@ -29,6 +29,8 @@
                     <x-form.input name="mail" type="email" placeholder="{{ __('Enter your email') }}"/>
                 </div>
 
+                <x-captcha class="mt-4" />
+
                 <div class="mt-4">
                     <x-form.primary-button>
                         {{ __('Email Password Reset Link') }}

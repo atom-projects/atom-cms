@@ -15,7 +15,6 @@
         @livewireStyles
         @livewireScriptConfig
         @vite(['resources/themes/' .  setting('theme', 'dusk') . '/css/app.css', 'resources/themes/' .  setting('theme') . '/js/app.js'], 'build/' . setting('theme'))
-        <x-turnstile.scripts />
 
         <script src="{{ asset('/assets/js/dusk.js') }}"></script>
     </head>
@@ -92,9 +91,7 @@
 
         <x-fancybox-assets />
 
-        @if (setting('google_recaptcha_enabled'))
-            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-        @endif
+        <x-captcha.scripts />
 
         @stack('javascript')
 

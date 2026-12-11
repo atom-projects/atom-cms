@@ -75,13 +75,7 @@
 
                     <x-form.input errorBag="confirmTwoFactorAuthentication" classes="mb-3" name="code" placeholder="{{ __('Code') }}" />
 
-                    @if (setting('google_recaptcha_enabled'))
-                        <div class="g-recaptcha" data-sitekey="{{ config('habbo.site.recaptcha_site_key') }}"></div>
-                    @endif
-
-                    @if (setting('cloudflare_turnstile_enabled'))
-                        <x-turnstile />
-                    @endif
+                    <x-captcha />
 
                     <x-form.secondary-button classes="mt-4">
                         {{ __('Verify 2FA') }}

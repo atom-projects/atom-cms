@@ -162,7 +162,7 @@ test('the register routes follow the fortify naming convention', function () {
 test('an enabled turnstile rejects a missing captcha token with a validation error', function () {
     installHotel();
     setSetting('cloudflare_turnstile_enabled', '1');
-    config()->set('turnstile.turnstile_secret_key', 'test-secret');
+    config(['services.turnstile.key' => 'test-site-key', 'services.turnstile.secret' => 'test-secret']);
 
     register()->assertSessionHasErrors('cf-turnstile-response');
 
@@ -183,7 +183,7 @@ test('a disabled turnstile never blocks registration', function () {
 test('an enabled turnstile without configured keys does not block registration', function () {
     installHotel();
     setSetting('cloudflare_turnstile_enabled', '1');
-    config()->set('turnstile.turnstile_secret_key', null);
+    config(['services.turnstile.key' => 'test-site-key', 'services.turnstile.secret' => null]);
 
     register()->assertRedirect(RouteServiceProvider::HOME);
 

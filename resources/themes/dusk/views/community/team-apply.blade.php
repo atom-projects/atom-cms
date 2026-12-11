@@ -27,13 +27,7 @@
                     @enderror
                 </div>
 
-                @if (setting('google_recaptcha_enabled'))
-                    <div class="g-recaptcha" data-sitekey="{{ config('habbo.site.recaptcha_site_key') }}"></div>
-                @endif
-
-                @if (setting('cloudflare_turnstile_enabled'))
-                    <x-turnstile />
-                @endif
+                <x-captcha />
 
                 <x-form.primary-button>
                     {{ __('Apply for :position', ['position' => $position->team->rank_name]) }}

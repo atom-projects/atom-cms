@@ -38,14 +38,7 @@
                             placeholder="{{ __('Password') }}" />
                     </div>
 
-                    @if (setting('google_recaptcha_enabled'))
-                        <div class="mt-4 g-recaptcha" data-sitekey="{{ config('habbo.site.recaptcha_site_key') }}">
-                        </div>
-                    @endif
-
-                    @if (setting('cloudflare_turnstile_enabled'))
-                        <x-turnstile />
-                    @endif
+                    <x-captcha class="mt-4" />
 
                     <div class="mt-4">
                         <x-form.primary-button>

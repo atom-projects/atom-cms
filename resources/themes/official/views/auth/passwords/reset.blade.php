@@ -26,5 +26,11 @@
                 required
             />
         </div>
+
+        @if (\App\Support\Captcha::anyEnabled())
+            <div class="mt-6 px-3">
+                <x-site-captchas classes="mt-0!" />
+            </div>
+        @endif
     </x-official.front.auth>
 </x-app-layout>

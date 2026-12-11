@@ -5,8 +5,7 @@ namespace App\Http\Requests;
 use App\Actions\Fortify\Rules\PasswordValidationRules;
 use App\Emulator\Emulator;
 use App\Models\User;
-use App\Rules\CloudflareTurnstileRule;
-use App\Rules\GoogleRecaptchaRule;
+use App\Support\Captcha;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -24,8 +23,7 @@ class RegisterFormRequest extends FormRequest
             'mail' => ['required', 'string', 'email', 'max:' . Emulator::constraints()->emailLength, Rule::unique((new User)->getTable())],
             'password' => $this->passwordRules(),
             'terms' => ['required', 'accepted'],
-            'g-recaptcha-response' => [new GoogleRecaptchaRule],
-            'cf-turnstile-response' => [new CloudflareTurnstileRule],
+            ...Captcha::rules(),
         ];
     }
 

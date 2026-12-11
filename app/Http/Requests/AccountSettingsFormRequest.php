@@ -4,11 +4,10 @@ namespace App\Http\Requests;
 
 use App\Emulator\Emulator;
 use App\Models\User;
-use App\Rules\CloudflareTurnstileRule;
 use App\Rules\CurrentPasswordRule;
-use App\Rules\GoogleRecaptchaRule;
 use App\Rules\WebsiteWordfilterRule;
 use App\Support\AuthenticatedUser;
+use App\Support\Captcha;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AccountSettingsFormRequest extends FormRequest
@@ -21,8 +20,7 @@ class AccountSettingsFormRequest extends FormRequest
             'username' => ['sometimes', 'string', sprintf('regex:%s', setting('username_regex')), 'min:3', 'max:' . Emulator::constraints()->usernameLength, User::uniqueRule('username')->ignore($user), new WebsiteWordfilterRule],
             'mail' => ['required', 'email', 'max:' . Emulator::constraints()->emailLength, User::uniqueRule('mail')->ignore($user), new WebsiteWordfilterRule],
             'motto' => ['nullable', 'string', 'max:' . Emulator::constraints()->mottoLength, new WebsiteWordfilterRule],
-            'g-recaptcha-response' => [new GoogleRecaptchaRule],
-            'cf-turnstile-response' => [new CloudflareTurnstileRule],
+            ...Captcha::rules(),
         ];
 
         // Re-authenticate before a security-sensitive email change.

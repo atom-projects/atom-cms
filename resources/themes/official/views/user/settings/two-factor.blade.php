@@ -68,15 +68,7 @@
                         required
                     />
 
-                    @if (setting('google_recaptcha_enabled'))
-                        <div class="g-recaptcha mt-3" data-sitekey="{{ config('habbo.site.recaptcha_site_key') }}"></div>
-                    @endif
-
-                    @if (setting('cloudflare_turnstile_enabled'))
-                        <div class="mt-3">
-                            <x-turnstile />
-                        </div>
-                    @endif
+                    <x-captcha class="mt-3" />
 
                     <x-form.primary-button classes="mt-3">
                         {{ __('Verify 2FA') }}

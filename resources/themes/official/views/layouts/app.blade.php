@@ -16,7 +16,6 @@
         @livewireStyles
         @livewireScriptConfig
         @vite(['resources/themes/official/css/app.css', 'resources/themes/official/js/app.js'], 'build/official')
-        <x-turnstile.scripts />
     </head>
     <body class="official-page font-ubuntu antialiased bg-[#0c3a65] text-base leading-[1.4] text-[#7ecaee] [font-synthesis:weight_style]">
         <div class="flex min-h-screen min-w-[320px] flex-col">
@@ -71,9 +70,7 @@
 
         <x-fancybox-assets />
 
-        @if (setting('google_recaptcha_enabled'))
-            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-        @endif
+        <x-captcha.scripts />
 
         @stack('javascript')
 

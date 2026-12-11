@@ -6,7 +6,7 @@
 
         <x-form.input name="code" type="text" :placeholder="__('Voucher')" aria-label="{{ __('Voucher') }}" autocomplete="off" />
 
-        @if (setting('google_recaptcha_enabled') || setting('cloudflare_turnstile_enabled') === '1')
+        @if (\App\Support\Captcha::anyEnabled())
             <x-site-captchas />
         @endif
 

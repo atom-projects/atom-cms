@@ -9,10 +9,9 @@ use App\Jobs\SendRegisteredUserWebhook;
 use App\Models\Miscellaneous\WebsiteBetaCode;
 use App\Models\User;
 use App\Rules\BetaCodeRule;
-use App\Rules\CloudflareTurnstileRule;
-use App\Rules\GoogleRecaptchaRule;
 use App\Rules\WebsiteWordfilterRule;
 use App\Services\Auth\RegistrationMutex;
+use App\Support\Captcha;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -225,8 +224,7 @@ class CreateNewUser implements CreatesNewUsers
                 'beta_code' => [Rule::requiredIf(setting('requires_beta_code') === '1'), 'nullable', 'string', new BetaCodeRule],
                 'referral_code' => ['nullable', 'string', 'max:255'],
                 'terms' => ['required', 'accepted'],
-                'g-recaptcha-response' => [new GoogleRecaptchaRule],
-                'cf-turnstile-response' => [new CloudflareTurnstileRule],
+                ...Captcha::rules(),
             ];
         }
 
