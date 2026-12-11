@@ -3,14 +3,17 @@
 use App\Mail\ResetPasswordMail;
 use App\Models\PasswordResetToken;
 use App\Models\User;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 
 beforeEach(function () {
     installHotel();
     Mail::fake();
     $this->withoutMiddleware(ThrottleRequests::class);
+    RateLimiter::for('password-reset-links', fn () => Limit::none());
 });
 
 /** @return list<string> */

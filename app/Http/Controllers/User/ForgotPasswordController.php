@@ -9,12 +9,14 @@ use App\Mail\ResetPasswordMail;
 use App\Models\PasswordResetToken;
 use App\Models\User;
 use App\Support\FrontendUrls;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use LogicException;
 
 class ForgotPasswordController extends Controller
 {
@@ -25,6 +27,8 @@ class ForgotPasswordController extends Controller
 
     public function submitForgetPassword(ForgotPasswordRequest $request): RedirectResponse|JsonResponse
     {
+        $this->throttleResetLinks($request);
+
         $user = $this->accountFor($request->string('mail')->value());
 
         // Do not reveal whether the email exists, to prevent account enumeration.
@@ -123,5 +127,21 @@ class ForgotPasswordController extends Controller
     private function expired(): RedirectResponse
     {
         return to_route('forgot.password.get')->withErrors(['message' => __('This token has expired!')]);
+    }
+
+    /**
+     * Runs after the captcha check, so a visitor without a solved captcha cannot use up the budget of an address.
+     */
+    private function throttleResetLinks(ForgotPasswordRequest $request): void
+    {
+        $limiter = RateLimiter::limiter('password-reset-links') ?? throw new LogicException('The password-reset-links rate limiter is not defined.');
+        $limit = $limiter($request);
+        $key = md5('password-reset-links' . $limit->key);
+
+        if (RateLimiter::tooManyAttempts($key, $limit->maxAttempts)) {
+            throw new ThrottleRequestsException(headers: ['Retry-After' => RateLimiter::availableIn($key)]);
+        }
+
+        RateLimiter::hit($key, $limit->decaySeconds);
     }
 }

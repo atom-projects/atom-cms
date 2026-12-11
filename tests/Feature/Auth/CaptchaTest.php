@@ -156,6 +156,23 @@ test('a forgot password request is refused until the captcha check passes', func
     Mail::assertQueued(ResetPasswordMail::class);
 });
 
+test('refused forgot password requests do not use up the reset link budget of an address', function () {
+    enableTurnstile();
+    fakeCaptchaProviders();
+    $user = User::factory()->create();
+
+    foreach (range(1, 4) as $attempt) {
+        $this->withServerVariables(['REMOTE_ADDR' => "203.0.113.{$attempt}"])
+            ->post(route('forgot.password.post'), ['mail' => $user->mail])
+            ->assertSessionHasErrors('cf-turnstile-response');
+    }
+
+    $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.99'])
+        ->post(route('forgot.password.post'), ['mail' => $user->mail, 'cf-turnstile-response' => 'solved-token'])
+        ->assertSessionHas('success');
+    Mail::assertQueued(ResetPasswordMail::class);
+});
+
 test('a password reset is refused until the captcha check passes', function () {
     $user = User::factory()->create();
     fakeCaptchaProviders();
