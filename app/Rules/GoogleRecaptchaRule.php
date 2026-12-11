@@ -2,10 +2,12 @@
 
 namespace App\Rules;
 
+use App\Support\Captcha;
 use App\Support\OutboundHttp;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Log;
 
 class GoogleRecaptchaRule implements ValidationRule
 {
@@ -13,8 +15,11 @@ class GoogleRecaptchaRule implements ValidationRule
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        // If recaptcha is disabled
-        if (! (int) setting('google_recaptcha_enabled')) {
+        if (! Captcha::recaptchaEnabled()) {
+            if (Captcha::switchedOn('google_recaptcha_enabled')) {
+                Log::warning('Google reCAPTCHA is enabled in website_settings but GOOGLE_RECAPTCHA_SITE_KEY or GOOGLE_RECAPTCHA_SECRET_KEY is not configured; skipping captcha verification.');
+            }
+
             return;
         }
 

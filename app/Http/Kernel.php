@@ -22,6 +22,7 @@ use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetThemeMiddleware;
 use App\Http\Middleware\TrimStrings;
 use App\Http\Middleware\TrustProxies;
+use App\Http\Middleware\VerifyCaptcha;
 use App\Http\Middleware\VerifyCsrfToken;
 use App\Http\Middleware\VPNCheckerMiddleware;
 use Illuminate\Auth\Middleware\AuthenticateWithBasicAuth;
@@ -108,6 +109,7 @@ class Kernel extends HttpKernel
         'verified' => EnsureEmailIsVerified::class,
         'maintenance' => MaintenanceMiddleware::class,
         'check.ban' => BannedMiddleware::class,
+        'captcha' => VerifyCaptcha::class,
         'findretros.redirect' => FindRetrosMiddleware::class,
         'vpn.checker' => VPNCheckerMiddleware::class,
         'force.staff.2fa' => ForceStaffTwoFactorMiddleware::class,

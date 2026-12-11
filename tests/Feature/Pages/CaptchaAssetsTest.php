@@ -7,7 +7,9 @@ beforeEach(function () {
 
     config([
         'habbo.site.recaptcha_site_key' => 'google-test-site-key',
+        'habbo.site.recaptcha_secret_key' => 'google-test-secret',
         'services.turnstile.key' => 'turnstile-test-site-key',
+        'services.turnstile.secret' => 'turnstile-test-secret',
     ]);
 });
 

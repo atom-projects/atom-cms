@@ -22,7 +22,6 @@
     @livewireScriptConfig
     @vite(['resources/themes/' .  setting('theme', 'atom') . '/css/app.css', 'resources/themes/' .  setting('theme') . '/js/app.js'], 'build/' . setting('theme'))
     @stack('scripts')
-    <x-turnstile.scripts />
 </head>
 
 <body class="flex min-h-screen flex-col site-bg dark:bg-gray-800">
@@ -74,20 +73,6 @@
 
     <x-footer />
 
-    @if (setting('cloudflare_turnstile_enabled'))
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                const turnstileWidget = document.querySelector('#cf-turnstile-widget');
-                const theme = localStorage.getItem('theme');
-
-                if (turnstileWidget && theme) {
-                    turnstileWidget.setAttribute('data-theme', theme);
-                }
-            });
-        </script>
-    @endif
-
-
     @if (setting('cms_color_mode') === 'dark')
         <script>
             if (localStorage.getItem("theme") === null) {
@@ -97,11 +82,7 @@
         </script>
     @endif
 
-    @if (setting('google_recaptcha_enabled'))
-        @push('javascript')
-            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-        @endpush
-    @endif
+    <x-captcha.scripts />
 
     <script defer src="{{ asset('assets/js/alpine-ui.js') }}"></script>
 

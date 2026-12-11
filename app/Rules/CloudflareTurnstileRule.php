@@ -2,17 +2,21 @@
 
 namespace App\Rules;
 
+use App\Support\Captcha;
+use App\Support\OutboundHttp;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Log;
-use RyanChandler\LaravelCloudflareTurnstile\Rules\Turnstile;
 
 class CloudflareTurnstileRule implements ValidationRule
 {
+    private const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+
+    private const MAX_TOKEN_LENGTH = 2048;
+
     /**
-     * Runs even when the field is absent, so a submission that skipped the
-     * widget fails validation instead of erroring inside the verify call.
+     * Runs even when the field is absent, so a submission that skipped the widget fails.
      *
      * @var bool
      */
@@ -20,29 +24,36 @@ class CloudflareTurnstileRule implements ValidationRule
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        // Only enforced when enabled through website_settings.
-        if (! (int) setting('cloudflare_turnstile_enabled')) {
-            return;
-        }
-
-        // An enabled toggle without credentials would lock everyone out of
-        // the form, so treat it as disabled and tell the operator instead.
-        if (blank(config('turnstile.turnstile_secret_key'))) {
-            Log::warning('Cloudflare Turnstile is enabled in website_settings but TURNSTILE_SECRET_KEY is not configured; skipping captcha verification.');
+        if (! Captcha::turnstileEnabled()) {
+            if (Captcha::switchedOn('cloudflare_turnstile_enabled')) {
+                Log::warning('Cloudflare Turnstile is enabled in website_settings but TURNSTILE_SITE_KEY or TURNSTILE_SECRET_KEY is not configured; skipping captcha verification.');
+            }
 
             return;
         }
 
-        if (! is_string($value) || trim($value) === '') {
+        if (! is_string($value) || trim($value) === '' || strlen($value) > self::MAX_TOKEN_LENGTH) {
             $fail(__('Please verify that you are not a robot.'));
 
             return;
         }
 
         try {
-            app(Turnstile::class)->validate($attribute, $value, $fail);
+            $response = OutboundHttp::request()
+                ->asForm()
+                ->post(self::VERIFY_URL, [
+                    'secret' => config('services.turnstile.secret'),
+                    'response' => $value,
+                    'remoteip' => request()->ip(),
+                ]);
         } catch (ConnectionException) {
             $fail(__('The captcha could not be verified. Please try again.'));
+
+            return;
+        }
+
+        if (! $response->successful() || $response->json('success') !== true) {
+            $fail(__('The captcha failed, please try again.'));
         }
     }
 }

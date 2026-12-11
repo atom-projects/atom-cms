@@ -87,6 +87,7 @@ test('findretros uses encoded HTTPS requests and fails open on service errors', 
 
 test('recaptcha rejects unsuccessful verification responses', function () {
     setSetting('google_recaptcha_enabled', '1');
+    config(['habbo.site.recaptcha_site_key' => 'test-site-key', 'habbo.site.recaptcha_secret_key' => 'test-secret']);
     Http::fake([
         'google.com/recaptcha/*' => Http::response(['success' => false]),
     ]);

@@ -39,6 +39,8 @@
                     </div>
                 </div>
 
+                <x-captcha class="mt-4" />
+
                 <div class="mt-4">
                     <x-form.primary-button>
                         {{ __('Reset Password') }}

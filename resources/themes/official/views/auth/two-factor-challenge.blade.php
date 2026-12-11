@@ -30,11 +30,5 @@
                 :description="__('Enter one of your recovery codes if you cannot access your authenticator app.')"
             />
         </div>
-
-        @if (setting('google_recaptcha_enabled') || setting('cloudflare_turnstile_enabled'))
-            <div class="my-3 px-3">
-                <x-site-captchas classes="mt-0!" />
-            </div>
-        @endif
     </x-official.front.auth>
 </x-app-layout>
