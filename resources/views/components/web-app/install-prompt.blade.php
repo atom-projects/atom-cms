@@ -7,6 +7,7 @@
         : 'bottom-[calc(1rem+env(safe-area-inset-bottom))]';
     $closeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" /></svg>';
     $shareIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="' . e(__('Share')) . '" role="img"><path d="M12 3v12M8 7l4-4 4 4" /><path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5" /></svg>';
+    $moreIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-label="' . e(__('Menu')) . '" role="img"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>';
     $menuIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="' . e(__('Menu')) . '" role="img"><path d="M4 7h16M4 12h16M4 17h16" /></svg>';
     $iconButton = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 text-[var(--muted)] hover:text-[var(--text)] [&_svg]:size-5';
     $stepNumber = 'grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white';
@@ -54,9 +55,17 @@
             </header>
 
             <div data-install-in-app hidden class="grid gap-3 px-4 pt-4 text-sm">
-                <p>{{ __('This in-app browser cannot add apps to your Home Screen. Open this page in Safari, then tap Show me how again.') }}</p>
+                <div data-install-system="ios" hidden class="grid gap-3">
+                    <p>{{ __('This in-app browser cannot add apps to your Home Screen. Open this page in Safari, then tap Show me how again.') }}</p>
 
-                <p class="text-[var(--muted)]">{{ __('Tip: tap the menu of this app and choose Open in Safari, or copy the link and paste it in Safari.') }}</p>
+                    <p class="text-[var(--muted)]">{{ __('Tip: tap the menu of this app and choose Open in Safari, or copy the link and paste it in Safari.') }}</p>
+                </div>
+
+                <div data-install-system="android" hidden class="grid gap-3">
+                    <p>{{ __('This in-app browser cannot add apps to your Home Screen. Open this page in Chrome, then tap Show me how again.') }}</p>
+
+                    <p class="text-[var(--muted)]">{{ __('Tip: tap the menu of this app and choose Open in Chrome, or copy the link and paste it in Chrome.') }}</p>
+                </div>
 
                 <button type="button" data-install-copy
                     class="min-h-11 cursor-pointer rounded-md border-2 border-[#cf9d15] bg-[#eeb425] px-4 font-bold text-white hover:bg-[#e3aa1e]">
@@ -65,7 +74,33 @@
                 </button>
             </div>
 
-            <ol data-install-steps hidden
+            <ol data-install-steps="android" hidden
+                class="grid gap-3 px-4 pt-4 text-sm [&_li]:flex [&_li]:items-center [&_li]:gap-3 [&_svg]:inline [&_svg]:size-6 [&_svg]:align-middle [&_svg]:text-[#0a84ff]">
+                <li>
+                    <span class="{{ $stepNumber }}">1</span>
+
+                    <span>{{ __('Open the browser menu') }} {!! $moreIcon !!}</span>
+                </li>
+
+                <li>
+                    <span class="{{ $stepNumber }}">2</span>
+
+                    <span>
+                        {!! __('Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.') !!}
+                    </span>
+                </li>
+
+                <li>
+                    <span class="{{ $stepNumber }}">3</span>
+
+                    <span>
+                        {!! __('Tap <strong>Install</strong>.') !!}
+                        {{ __(':hotel now opens full screen from your Home Screen.', ['hotel' => $hotel]) }}
+                    </span>
+                </li>
+            </ol>
+
+            <ol data-install-steps="ios" hidden
                 class="grid gap-3 px-4 pt-4 text-sm [&_li]:flex [&_li]:items-center [&_li]:gap-3 [&_svg]:inline [&_svg]:size-6 [&_svg]:align-middle [&_svg]:text-[#0a84ff]">
                 <li>
                     <span class="{{ $stepNumber }}">1</span>
