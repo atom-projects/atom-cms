@@ -78,3 +78,26 @@ test('the vote check is skipped when it is turned off', function () {
 
     Http::assertNothingSent();
 });
+
+test('a vote on one site does not count after the hotel switches to the other', function () {
+    setSetting('vote_site', 'findretros');
+    Http::fake([
+        'findretros.com/*' => Http::response('2'),
+        'www.habboretros.com/*' => Http::response('3'),
+    ]);
+
+    launchClient()->assertOk();
+
+    setSetting('vote_site', 'habboretros');
+
+    launchClient()->assertForbidden();
+});
+
+test('players enter but are checked again when the vote site gives an unknown answer', function (string $answer) {
+    Http::fake(['*' => Http::response($answer)]);
+
+    launchClient()->assertOk();
+    launchClient()->assertOk();
+
+    Http::assertSentCount(2);
+})->with(['1', '<html>maintenance</html>']);
