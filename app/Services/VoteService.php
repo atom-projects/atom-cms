@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 
 class VoteService
 {
-    public const VOTED_CACHE_KEY = 'voted.%s';
+    public const VOTED_CACHE_KEY = 'voted.%s.%s';
 
     public function __construct(private readonly SettingsService $settings) {}
 
@@ -27,7 +27,8 @@ class VoteService
         }
 
         $ip = $request->ip();
-        $cacheKey = sprintf(self::VOTED_CACHE_KEY, $ip);
+        $site = $this->site();
+        $cacheKey = sprintf(self::VOTED_CACHE_KEY, $site->value, $ip);
 
         if ($ip === '127.0.0.1') {
             return true;
@@ -44,7 +45,7 @@ class VoteService
         try {
             $response = OutboundHttp::request()
                 ->accept('text/plain')
-                ->get($this->site()->checkUrl(), [
+                ->get($site->checkUrl(), [
                     'user' => config('habbo.vote_site.name'),
                     'ip' => $ip,
                 ]);
@@ -64,13 +65,21 @@ class VoteService
             return true;
         }
 
-        if (in_array(trim($response->body()), ['1', '2'], true)) {
+        $answer = trim($response->body());
+
+        if ($answer === '2') {
             Cache::put($cacheKey, true, now()->addMinutes(30));
 
             return true;
         }
 
-        return false;
+        if ($answer === '3') {
+            return false;
+        }
+
+        Log::warning('Vote site verification gave an unknown answer.');
+
+        return true;
     }
 
     /**
