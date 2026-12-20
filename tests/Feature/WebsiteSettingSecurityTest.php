@@ -339,6 +339,16 @@ test('the theme must be one of the theme folders', function () {
     expect(settingRecord('theme')->value)->toBe('atom');
 });
 
+test('the vote site must be FindRetros or HabboRetros', function () {
+    settingsStaff(6);
+
+    editSetting('vote_site', 'otherretros')->assertHasActionErrors(['value']);
+    expect(settingRecord('vote_site')->value)->toBe('findretros');
+
+    editSetting('vote_site', 'habboretros')->assertHasNoActionErrors();
+    expect(settingRecord('vote_site')->value)->toBe('habboretros');
+});
+
 test('the installer refuses a bad value for a setting on its step', function () {
     installHotel();
     $keys = WebsiteSetting::query()->orderBy('id')->pluck('key')->all();

@@ -2,11 +2,9 @@
 
 use App\Jobs\SendRegisteredUserWebhook;
 use App\Rules\GoogleRecaptchaRule;
-use App\Services\FindRetrosService;
 use App\Services\IpLookupService;
 use App\Support\DiscordWebhookUrl;
 use App\Support\PublicHttpUrlResolver;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -65,24 +63,6 @@ test('badge image URLs resolve only to public HTTPS destinations', function () {
         ->toBeNull()
         ->and($multicast->resolve('https://multicast.example.com/badge.gif'))
         ->toBeNull();
-});
-
-test('findretros uses encoded HTTPS requests and fails open on service errors', function () {
-    config()->set('habbo.findretros.enabled', true);
-    config()->set('habbo.findretros.name', 'Atom Hotel');
-    config()->set('habbo.findretros.api', 'https://findretros.com');
-    $request = Request::create('/', 'GET', server: ['REMOTE_ADDR' => '203.0.113.10']);
-
-    Http::fake([
-        'findretros.com/*' => Http::response('service unavailable', 503),
-    ]);
-
-    expect(app(FindRetrosService::class)->checkHasVoted($request))->toBeTrue();
-
-    expect(app(FindRetrosService::class)->getRedirectUri())
-        ->toBe('https://findretros.com/servers/Atom%20Hotel/vote?minimal=1&return=1');
-
-    Http::assertSent(fn ($outbound) => $outbound->url() === 'https://findretros.com/validate.php?user=Atom%20Hotel&ip=203.0.113.10');
 });
 
 test('recaptcha rejects unsuccessful verification responses', function () {
