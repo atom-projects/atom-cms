@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\VoteSite;
 use App\Support\OutboundHttp;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
@@ -10,21 +11,23 @@ use Illuminate\Support\Facades\Log;
 
 /* Credits to Kani for this */
 
-class FindRetrosService
+class VoteService
 {
-    public const FIND_RETROS_CACHE_KEY = 'voted.%s';
+    public const VOTED_CACHE_KEY = 'voted.%s';
+
+    public function __construct(private readonly SettingsService $settings) {}
 
     /**
      * Check the user has voted.
      */
-    public function checkHasVoted(Request $request): bool
+    public function hasVoted(Request $request): bool
     {
-        if (! config('habbo.findretros.enabled')) {
+        if (! config('habbo.vote_site.enabled')) {
             return true;
         }
 
         $ip = $request->ip();
-        $cacheKey = sprintf(self::FIND_RETROS_CACHE_KEY, $ip);
+        $cacheKey = sprintf(self::VOTED_CACHE_KEY, $ip);
 
         if ($ip === '127.0.0.1') {
             return true;
@@ -41,12 +44,12 @@ class FindRetrosService
         try {
             $response = OutboundHttp::request()
                 ->accept('text/plain')
-                ->get(rtrim((string) config('habbo.findretros.api'), '/') . '/validate.php', [
-                    'user' => config('habbo.findretros.name'),
+                ->get($this->site()->checkUrl(), [
+                    'user' => config('habbo.vote_site.name'),
                     'ip' => $ip,
                 ]);
         } catch (ConnectionException $exception) {
-            Log::warning('FindRetros verification was unavailable.', [
+            Log::warning('Vote site verification was unavailable.', [
                 'exception_class' => $exception::class,
             ]);
 
@@ -54,7 +57,7 @@ class FindRetrosService
         }
 
         if (! $response->successful()) {
-            Log::warning('FindRetros verification returned an error.', [
+            Log::warning('Vote site verification returned an error.', [
                 'status' => $response->status(),
             ]);
 
@@ -71,14 +74,15 @@ class FindRetrosService
     }
 
     /**
-     * Retrieve the find retros redirect url.
+     * Retrieve the url where the player votes.
      */
-    public function getRedirectUri(): string
+    public function voteUrl(): string
     {
-        return sprintf(
-            '%s/servers/%s/vote?minimal=1&return=1',
-            rtrim((string) config('habbo.findretros.api'), '/'),
-            rawurlencode((string) config('habbo.findretros.name')),
-        );
+        return $this->site()->voteUrl((string) config('habbo.vote_site.name'));
+    }
+
+    private function site(): VoteSite
+    {
+        return VoteSite::tryFrom((string) $this->settings->getOrDefault('vote_site', '')) ?? VoteSite::FindRetros;
     }
 }

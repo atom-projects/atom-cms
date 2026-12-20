@@ -14,7 +14,7 @@ These pages are the guides for Atom CMS. They are kept in this repository and re
 - [3. Theme system](3.-Theme-system.md)
 - [8. Nitro, Flash and AIR clients](8.-Nitro-setup.md)
 - [9. Shop and PayPal](9.-Shop-setup.md)
-- [7. FindRetros](7.-Findretros-setup.md)
+- [7. Vote site (FindRetros or HabboRetros)](7.-Findretros-setup.md)
 - [Other hotel settings](Miscellaneous.md)
 
 ## Protect your hotel

@@ -78,10 +78,9 @@ return [
         'external_override_texts' => env('EXTERNAL_OVERRIDE_TEXTS'),
     ],
 
-    'findretros' => [
+    'vote_site' => [
         'enabled' => env('FINDRETROS_ENABLED', false),
         'name' => env('FINDRETROS_NAME', 'Example'),
-        'api' => 'https://findretros.com',
     ],
 
     'password_reset_token_time' => env('PASSWORD_RESET_TOKEN_TIME', 15),

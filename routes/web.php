@@ -211,7 +211,7 @@ Route::middleware(['maintenance', 'check.ban', 'force.staff.2fa'])->group(functi
         });
 
         // Client route
-        Route::prefix('game')->middleware(['findretros.redirect', 'vpn.checker'])->group(function () {
+        Route::prefix('game')->middleware(['vote.redirect', 'vpn.checker'])->group(function () {
             Route::get('/nitro', ClientController::class)->name('nitro-client')->defaults('client', 'nitro');
             Route::get('/flash', ClientController::class)->name('flash-client')->defaults('client', 'flash');
             Route::get('/air', AirClientController::class)->name('air-client')->middleware('throttle:10,1');
