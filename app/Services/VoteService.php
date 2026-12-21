@@ -33,10 +33,6 @@ class VoteService
             return true;
         }
 
-        if ($request->has('novote')) {
-            return true;
-        }
-
         if (Cache::has($cacheKey)) {
             return true;
         }
