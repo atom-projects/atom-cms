@@ -10,7 +10,6 @@ use App\Http\Middleware\ConfigureRuntimeFilesystems;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\EnsureEmulatorFeature;
 use App\Http\Middleware\EnsureInstallationKeyAccepted;
-use App\Http\Middleware\FindRetrosMiddleware;
 use App\Http\Middleware\ForceStaffTwoFactorMiddleware;
 use App\Http\Middleware\HandleCors;
 use App\Http\Middleware\InstallationMiddleware;
@@ -18,6 +17,7 @@ use App\Http\Middleware\LocalizationMiddleware;
 use App\Http\Middleware\MaintenanceMiddleware;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
+use App\Http\Middleware\RequireVote;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetThemeMiddleware;
 use App\Http\Middleware\TrimStrings;
@@ -110,7 +110,8 @@ class Kernel extends HttpKernel
         'maintenance' => MaintenanceMiddleware::class,
         'check.ban' => BannedMiddleware::class,
         'captcha' => VerifyCaptcha::class,
-        'findretros.redirect' => FindRetrosMiddleware::class,
+        'vote.redirect' => RequireVote::class,
+        'findretros.redirect' => RequireVote::class,
         'vpn.checker' => VPNCheckerMiddleware::class,
         'force.staff.2fa' => ForceStaffTwoFactorMiddleware::class,
         'emulator.feature' => EnsureEmulatorFeature::class,

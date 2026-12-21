@@ -275,14 +275,12 @@ test('home widgets return structured public data and enforce placement and owner
 });
 
 test('game launch issues a private driver ticket and guest launch is denied', function () {
-    setSetting('findretros_enabled', '0');
     $this->postJson('/api/v1/client/launch')->assertUnauthorized();
     $ticket = $this->actingAs($this->member)->postJson('/api/v1/client/launch', ['client' => 'nitro'])->assertOk()->assertHeader('Cache-Control', 'no-store, private')->json('data.sso');
     expect($ticket)->not->toBeEmpty()->and($this->member->fresh()->auth_ticket)->toBe($ticket);
 });
 
 test('air launch hands the ticket to a launcher link only when enabled', function () {
-    setSetting('findretros_enabled', '0');
     config(['habbo.client.air_enabled' => false, 'app.url' => 'https://hotel.example']);
     $this->actingAs($this->member)->postJson('/api/v1/client/launch', ['client' => 'air'])->assertNotFound();
 
