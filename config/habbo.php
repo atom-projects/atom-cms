@@ -79,8 +79,9 @@ return [
     ],
 
     'vote_site' => [
-        'enabled' => env('VOTE_SITE_ENABLED', env('FINDRETROS_ENABLED', false)),
-        'name' => env('VOTE_SITE_NAME', env('FINDRETROS_NAME', 'Example')),
+        'enabled' => collect([env('VOTE_SITE_ENABLED'), env('FINDRETROS_ENABLED')])->first(fn ($enabled) => filled($enabled), false),
+        // 'Example' is the placeholder from older .env files, not a server name.
+        'name' => collect([env('VOTE_SITE_NAME'), env('FINDRETROS_NAME')])->first(fn ($name) => filled($name) && $name !== 'Example', ''),
     ],
 
     'password_reset_token_time' => env('PASSWORD_RESET_TOKEN_TIME', 15),
