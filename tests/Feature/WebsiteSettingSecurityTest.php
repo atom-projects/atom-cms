@@ -147,7 +147,6 @@ test('a bad nitro path already in the table never sends the ticket to that origi
 test('the launch api gives no nitro url for a bad nitro path already in the table', function () {
     installHotel();
     config(['atom.mode' => 'headless']);
-    setSetting('findretros_enabled', '0');
     writeSettingDirectly('nitro_path', 'https://attacker.example/c');
 
     $this->actingAs(User::factory()->create())
@@ -339,6 +338,16 @@ test('the theme must be one of the theme folders', function () {
     expect(settingRecord('theme')->value)->toBe('atom');
 });
 
+test('the vote site must be FindRetros or HabboRetros', function () {
+    settingsStaff(6);
+
+    editSetting('vote_site', 'otherretros')->assertHasActionErrors(['value']);
+    expect(settingRecord('vote_site')->value)->toBe('findretros');
+
+    editSetting('vote_site', 'habboretros')->assertHasNoActionErrors();
+    expect(settingRecord('vote_site')->value)->toBe('habboretros');
+});
+
 test('the installer refuses a bad value for a setting on its step', function () {
     installHotel();
     $keys = WebsiteSetting::query()->orderBy('id')->pluck('key')->all();
@@ -411,7 +420,6 @@ test('a headless hotel may serve the client from its frontend host', function ()
     editSetting('nitro_path', 'https://hotel.example.test/client')->assertHasNoActionErrors();
 
     config(['atom.mode' => 'headless']);
-    setSetting('findretros_enabled', '0');
 
     $this->actingAs(User::factory()->create())
         ->postJson('/api/v1/client/launch', ['client' => 'nitro'])

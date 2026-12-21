@@ -24,6 +24,9 @@ enum WebsiteSettingFormat
 
     case Theme;
 
+    /** A vote site key from the VoteSite enum. */
+    case VoteSite;
+
     case Host;
 
     case Port;

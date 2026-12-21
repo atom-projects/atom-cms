@@ -276,6 +276,11 @@ class WebsiteSettingsSeeder extends Seeder
                 'comment' => 'Shows the home, reload, fullscreen and online count buttons in the client (0 = off, 1 = on)',
             ],
             [
+                'key' => 'vote_site',
+                'value' => 'findretros',
+                'comment' => 'The vote site players must vote on before they enter the hotel (findretros or habboretros)',
+            ],
+            [
                 'key' => 'enable_discord_webhook',
                 'value' => '0',
                 'comment' => 'Specify whether Discord webhooks will be sent or not (0 for disabled, 1 for enabled)',

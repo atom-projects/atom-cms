@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Enums\VoteSite;
 use App\Enums\WebsiteSettingFormat;
 use App\Services\SettingsService;
 use Closure;
@@ -41,6 +42,7 @@ final class WebsiteSettingRules
         'badge_path_filesystem' => WebsiteSettingFormat::HotelFolder,
         'ads_path_filesystem' => WebsiteSettingFormat::HotelFolder,
         'theme' => WebsiteSettingFormat::Theme,
+        'vote_site' => WebsiteSettingFormat::VoteSite,
         'rcon_ip' => WebsiteSettingFormat::Host,
         'rcon_port' => WebsiteSettingFormat::Port,
         'force_staff_2fa' => WebsiteSettingFormat::Toggle,
@@ -93,6 +95,7 @@ final class WebsiteSettingRules
             WebsiteSettingFormat::HotelFile => $value === '' || self::isInsideHotelFileRoots($value),
             WebsiteSettingFormat::HotelFolder => self::isInsideHotelFileRoots($value),
             WebsiteSettingFormat::Theme => in_array($value, self::themes(), true),
+            WebsiteSettingFormat::VoteSite => VoteSite::tryFrom($value) !== null,
             WebsiteSettingFormat::Host => filter_var($value, FILTER_VALIDATE_IP) !== false
                 || filter_var($value, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) !== false,
             WebsiteSettingFormat::Port => preg_match('/^\d{1,5}$/D', $value) === 1 && (int) $value >= 1 && (int) $value <= 65535,
@@ -209,6 +212,7 @@ final class WebsiteSettingRules
             WebsiteSettingFormat::SiteLink => 'Use a path on this site, such as /housekeeping, or a URL on APP_URL.',
             WebsiteSettingFormat::HotelFile, WebsiteSettingFormat::HotelFolder => 'Use an absolute path inside one of these folders (HOTEL_FILE_ROOTS): ' . implode(', ', self::hotelFileRoots()) . '.',
             WebsiteSettingFormat::Theme => 'Use one of the installed themes: ' . implode(', ', self::themes()) . '.',
+            WebsiteSettingFormat::VoteSite => 'Use one of the supported vote sites: ' . implode(', ', array_column(VoteSite::cases(), 'value')) . '.',
             WebsiteSettingFormat::Host => 'Use an IP address or a host name.',
             WebsiteSettingFormat::Port => 'Use a port from 1 to 65535.',
             WebsiteSettingFormat::Toggle => 'Use 0 or 1.',

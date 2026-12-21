@@ -61,7 +61,7 @@ Route::middleware(['maintenance', 'check.ban', 'force.staff.2fa'])->group(functi
         Route::post('logo', [ToolController::class, 'logo'])->middleware('throttle:10,1')->name('logo');
         Route::get('rare-values', [ToolController::class, 'rareValues'])->middleware('emulator.feature:rare-values')->name('rare-values');
         Route::get('rare-values/{value}', [ToolController::class, 'rareValue'])->middleware('emulator.feature:rare-values')->name('rare-values.show');
-        Route::post('client/launch', [ToolController::class, 'launch'])->middleware(['findretros.redirect', 'vpn.checker', 'throttle:10,1'])->name('client.launch');
+        Route::post('client/launch', [ToolController::class, 'launch'])->middleware(['vote.redirect', 'vpn.checker', 'throttle:10,1'])->name('client.launch');
         Route::withoutMiddleware('check.ban')->prefix('support')->name('support.')->group(function (): void {
             Route::get('/', [SupportController::class, 'index'])->name('index');
             Route::get('tickets', [SupportController::class, 'tickets'])->name('tickets.index');
