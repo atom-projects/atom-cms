@@ -48,7 +48,7 @@ test('players who have not voted are sent to the selected vote site', function (
 })->with([
     'no setting' => [null, 'https://findretros.com/legacy/validate?user=Atom%20Hotel&ip=203.0.113.10', 'https://findretros.com/servers/Atom%20Hotel/vote?minimal=1&return=1'],
     'findretros' => ['findretros', 'https://findretros.com/legacy/validate?user=Atom%20Hotel&ip=203.0.113.10', 'https://findretros.com/servers/Atom%20Hotel/vote?minimal=1&return=1'],
-    'habboretros' => ['habboretros', 'https://www.habboretros.com/legacy/validate?user=Atom%20Hotel&ip=203.0.113.10', 'https://www.habboretros.com/servers/Atom%20Hotel/vote?minimal=1&return=1'],
+    'habboretros' => ['habboretros', 'https://habboretros.com/legacy/validate?user=Atom%20Hotel&ip=203.0.113.10', 'https://habboretros.com/servers/Atom%20Hotel/vote?minimal=1&return=1'],
 ]);
 
 test('an unknown stored vote site falls back to FindRetros', function () {
@@ -88,7 +88,7 @@ test('a vote on one site does not count after the hotel switches to the other', 
     setSetting('vote_site', 'findretros');
     Http::fake([
         'findretros.com/*' => Http::response('2'),
-        'www.habboretros.com/*' => Http::response('3'),
+        'habboretros.com/*' => Http::response('3'),
     ]);
 
     launchClient()->assertOk();
@@ -166,7 +166,7 @@ test('a stored vote site is trimmed and lowercased', function () {
     app(SettingsService::class)->refresh();
     Http::fake(['*' => Http::response('3')]);
 
-    launchClient()->assertForbidden()->assertJsonPath('vote_url', 'https://www.habboretros.com/servers/Atom%20Hotel/vote?minimal=1&return=1');
+    launchClient()->assertForbidden()->assertJsonPath('vote_url', 'https://habboretros.com/servers/Atom%20Hotel/vote?minimal=1&return=1');
 });
 
 test('an unknown stored vote site is logged', function () {
@@ -223,4 +223,14 @@ test('the settings seeder adds the missing vote site and keeps the chosen one', 
     DB::table('website_settings')->where('key', 'vote_site')->update(['value' => 'habboretros']);
     (new WebsiteSettingsSeeder)->run();
     expect(DB::table('website_settings')->where('key', 'vote_site')->value('value'))->toBe('habboretros');
+});
+
+test('the check follows a redirect to another host', function () {
+    setSetting('vote_site', 'findretros');
+    Http::fake([
+        'findretros.com/*' => Http::response('', 301, ['Location' => 'https://habboretros.com/legacy/validate?user=Atom%20Hotel&ip=203.0.113.10']),
+        'habboretros.com/*' => Http::response('2'),
+    ]);
+
+    launchClient()->assertOk();
 });
