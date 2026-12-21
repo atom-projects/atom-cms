@@ -98,6 +98,19 @@ test('a vote on one site does not count after the hotel switches to the other', 
     launchClient()->assertForbidden();
 });
 
+test('a vote for one server name does not count after the name changes', function () {
+    Http::fake([
+        '*user=Atom%20Hotel*' => Http::response('2'),
+        '*user=New%20Hotel*' => Http::response('3'),
+    ]);
+
+    launchClient()->assertOk();
+
+    config(['habbo.vote_site.name' => 'New Hotel']);
+
+    launchClient()->assertForbidden();
+});
+
 test('players enter but are checked again when the vote site gives an unknown answer', function (string $answer) {
     Http::fake(['*' => Http::response($answer)]);
 
@@ -146,19 +159,52 @@ test('an IPv6 player address is passed to the check unchanged', function () {
     Http::assertSent(fn ($outbound) => ($outbound->data()['ip'] ?? null) === '2001:db8::7' || str_contains(urldecode($outbound->url()), 'ip=2001:db8::7'));
 });
 
-test('local addresses and novote skip the check', function (string $ip, string $query) {
+test('a novote value does not skip the vote', function (string $query, array $body) {
+    Http::fake(['*' => Http::response('3')]);
+
+    $this->actingAs($this->member)
+        ->withServerVariables(['REMOTE_ADDR' => '203.0.113.10'])
+        ->postJson('/api/v1/client/launch' . $query, ['client' => 'nitro', ...$body])
+        ->assertForbidden()
+        ->assertJsonPath('code', 'vote_required');
+})->with([
+    'in the query' => ['?novote=1', []],
+    'in the body' => ['', ['novote' => 1]],
+]);
+
+test('a novote value does not skip the vote in the browser', function () {
+    Http::fake(['*' => Http::response('3')]);
+
+    $this->actingAs($this->member)
+        ->withServerVariables(['REMOTE_ADDR' => '203.0.113.10'])
+        ->get('/game/nitro?novote=1')
+        ->assertRedirect('https://findretros.com/servers/Atom%20Hotel/vote?minimal=1&return=1');
+});
+
+test('players enter the hotel when no server name is set and one warning is logged', function () {
+    config(['habbo.vote_site.name' => '']);
+    Http::fake();
+    Log::spy();
+
+    launchClient()->assertOk();
+    launchClient()->assertOk();
+
+    Http::assertNothingSent();
+    Log::shouldHaveReceived('warning')->withArgs(fn (string $message) => str_contains($message, 'VOTE_SITE_NAME'))->once();
+});
+
+test('local addresses skip the check', function (string $ip) {
     Http::fake();
 
     $this->actingAs($this->member)
         ->withServerVariables(['REMOTE_ADDR' => $ip])
-        ->postJson('/api/v1/client/launch' . $query, ['client' => 'nitro'])
+        ->postJson('/api/v1/client/launch', ['client' => 'nitro'])
         ->assertOk();
 
     Http::assertNothingSent();
 })->with([
-    'ipv4 loopback' => ['127.0.0.1', ''],
-    'ipv6 loopback' => ['::1', ''],
-    'novote' => ['203.0.113.10', '?novote=1'],
+    'ipv4 loopback' => ['127.0.0.1'],
+    'ipv6 loopback' => ['::1'],
 ]);
 
 test('a stored vote site is trimmed and lowercased', function () {
@@ -209,10 +255,15 @@ test('the vote settings use the new env names and fall back to the old ones', fu
 
     expect($config['vote_site'])->toBe(['enabled' => $enabled, 'name' => $name]);
 })->with([
-    'nothing set' => [[], false, 'Example'],
+    'nothing set' => [[], false, ''],
     'new names' => [['VOTE_SITE_ENABLED' => 'true', 'VOTE_SITE_NAME' => 'new-name'], true, 'new-name'],
     'old names' => [['FINDRETROS_ENABLED' => 'true', 'FINDRETROS_NAME' => 'old-name'], true, 'old-name'],
     'new names win' => [['VOTE_SITE_NAME' => 'new-name', 'FINDRETROS_NAME' => 'old-name'], false, 'new-name'],
+    'empty new names' => [['VOTE_SITE_ENABLED' => '', 'VOTE_SITE_NAME' => '', 'FINDRETROS_ENABLED' => 'true', 'FINDRETROS_NAME' => 'old-name'], true, 'old-name'],
+    'a new false wins over an old true' => [['VOTE_SITE_ENABLED' => 'false', 'FINDRETROS_ENABLED' => 'true'], false, ''],
+    'only empty names' => [['VOTE_SITE_ENABLED' => '', 'VOTE_SITE_NAME' => '', 'FINDRETROS_ENABLED' => '', 'FINDRETROS_NAME' => ''], false, ''],
+    'the example name is not a server name' => [['VOTE_SITE_NAME' => 'Example', 'FINDRETROS_NAME' => 'Example'], false, ''],
+    'an old name wins over the example name' => [['VOTE_SITE_NAME' => 'Example', 'FINDRETROS_NAME' => 'old-name'], false, 'old-name'],
 ]);
 
 test('the settings seeder adds the missing vote site and keeps the chosen one', function () {

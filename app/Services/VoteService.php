@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 
 class VoteService
 {
-    public const VOTED_CACHE_KEY = 'voted.%s.%s';
+    public const VOTED_CACHE_KEY = 'voted.%s.%s.%s';
 
     public function __construct(private readonly SettingsService $settings) {}
 
@@ -25,15 +25,21 @@ class VoteService
             return true;
         }
 
-        $ip = $request->ip();
-        $site = $this->site();
-        $cacheKey = sprintf(self::VOTED_CACHE_KEY, $site->value, $ip);
+        $name = (string) config('habbo.vote_site.name');
 
-        if (in_array($ip, ['127.0.0.1', '::1'], true)) {
+        if ($name === '') {
+            if (Cache::add('vote-site-name-missing', true, now()->addMinutes(10))) {
+                Log::warning('The vote check is on, but VOTE_SITE_NAME is not set. Players enter without a vote.');
+            }
+
             return true;
         }
 
-        if ($request->has('novote')) {
+        $ip = $request->ip();
+        $site = $this->site();
+        $cacheKey = sprintf(self::VOTED_CACHE_KEY, $site->value, hash('sha256', $name), $ip);
+
+        if (in_array($ip, ['127.0.0.1', '::1'], true)) {
             return true;
         }
 
@@ -45,7 +51,7 @@ class VoteService
             $response = OutboundHttp::request()
                 ->accept('text/plain')
                 ->get($site->checkUrl(), [
-                    'user' => config('habbo.vote_site.name'),
+                    'user' => $name,
                     'ip' => $ip,
                 ]);
         } catch (ConnectionException $exception) {
