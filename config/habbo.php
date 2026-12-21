@@ -79,8 +79,8 @@ return [
     ],
 
     'vote_site' => [
-        'enabled' => env('FINDRETROS_ENABLED', false),
-        'name' => env('FINDRETROS_NAME', 'Example'),
+        'enabled' => env('VOTE_SITE_ENABLED', env('FINDRETROS_ENABLED', false)),
+        'name' => env('VOTE_SITE_NAME', env('FINDRETROS_NAME', 'Example')),
     ],
 
     'password_reset_token_time' => env('PASSWORD_RESET_TOKEN_TIME', 15),

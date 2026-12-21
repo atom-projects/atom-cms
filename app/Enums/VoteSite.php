@@ -3,7 +3,7 @@
 namespace App\Enums;
 
 /**
- * Each case is a vote site with the same keyless IP check, so adding a site is one new case.
+ * A vote site that answers the same keyless IP check at `/legacy/validate`.
  */
 enum VoteSite: string
 {
@@ -14,7 +14,7 @@ enum VoteSite: string
     {
         return match ($this) {
             self::FindRetros => 'https://findretros.com',
-            self::HabboRetros => 'https://www.habboretros.com',
+            self::HabboRetros => 'https://habboretros.com',
         };
     }
 

@@ -111,6 +111,7 @@ class Kernel extends HttpKernel
         'check.ban' => BannedMiddleware::class,
         'captcha' => VerifyCaptcha::class,
         'vote.redirect' => RequireVote::class,
+        'findretros.redirect' => RequireVote::class,
         'vpn.checker' => VPNCheckerMiddleware::class,
         'force.staff.2fa' => ForceStaffTwoFactorMiddleware::class,
         'emulator.feature' => EnsureEmulatorFeature::class,

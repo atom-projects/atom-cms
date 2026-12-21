@@ -7,7 +7,9 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/* Credits to Kani for this */
+/**
+ * Sends players who have not voted to the vote site: JSON with a 403 status for API and JSON requests, a redirect otherwise.
+ */
 class RequireVote
 {
     public function __construct(private readonly VoteService $votes) {}

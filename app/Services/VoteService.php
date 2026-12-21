@@ -4,12 +4,11 @@ namespace App\Services;
 
 use App\Enums\VoteSite;
 use App\Support\OutboundHttp;
+use App\Support\WebsiteSettingRules;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-
-/* Credits to Kani for this */
 
 class VoteService
 {
@@ -18,7 +17,7 @@ class VoteService
     public function __construct(private readonly SettingsService $settings) {}
 
     /**
-     * Check the user has voted.
+     * Whether the player voted in the last 24 hours, or the check cannot be done.
      */
     public function hasVoted(Request $request): bool
     {
@@ -30,7 +29,7 @@ class VoteService
         $site = $this->site();
         $cacheKey = sprintf(self::VOTED_CACHE_KEY, $site->value, $ip);
 
-        if ($ip === '127.0.0.1') {
+        if (in_array($ip, ['127.0.0.1', '::1'], true)) {
             return true;
         }
 
@@ -92,6 +91,13 @@ class VoteService
 
     private function site(): VoteSite
     {
-        return VoteSite::tryFrom((string) $this->settings->getOrDefault('vote_site', '')) ?? VoteSite::FindRetros;
+        $value = (string) $this->settings->getOrDefault('vote_site', '');
+        $site = VoteSite::tryFrom(strtolower(trim($value)));
+
+        if ($site === null && trim($value) !== '') {
+            WebsiteSettingRules::reportRefused('vote_site', $value);
+        }
+
+        return $site ?? VoteSite::FindRetros;
     }
 }
