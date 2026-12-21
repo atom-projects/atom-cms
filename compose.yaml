@@ -74,7 +74,7 @@ services:
             retries: 3
             timeout: 5s
     redis:
-        image: 'redis:8.10.3-alpine@sha256:21090af93f8324db2f0f0f4f38a7c60369d47d917e000c3423d89d2ae2883537'
+        image: 'redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2'
         ports:
             - '127.0.0.1:${FORWARD_REDIS_PORT:-6379}:6379'
         volumes:
