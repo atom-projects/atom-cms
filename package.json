@@ -23,7 +23,7 @@
         "ajv": "8.20.0",
         "ajv-formats": "3.0.1",
         "autoprefixer": "^10.7.0",
-        "axios": "^1.21.1",
+        "axios": "^1.23.0",
         "laravel-vite-plugin": "^3.2.1",
         "openapi-typescript": "7.13.0",
         "postcss": "^8.5.33",

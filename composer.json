@@ -98,6 +98,11 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-fzw3-cjhk-3239": "Filament needs openspout 4, which has no fix. Only the ODS and XLSX readers are affected, and Filament only writes XLSX files."
+            }
         }
     },
     "repositories": [
