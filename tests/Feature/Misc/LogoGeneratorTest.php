@@ -3,12 +3,14 @@
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
     installHotel();
 });
 
 test('staff can upload a generated logo', function () {
+    $this->app->usePublicPath(Storage::fake('logo-uploads')->path(''));
     $staff = User::factory()->create(['rank' => 7]);
 
     $this->actingAs($staff)

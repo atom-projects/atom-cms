@@ -11,20 +11,20 @@
         "ext-gd": "*",
         "ext-sockets": "*",
         "filament/filament": "^5.0",
-        "flowframe/laravel-trend": "^0.4.0",
-        "guzzlehttp/guzzle": "^7.2",
+        "flowframe/laravel-trend": "^0.5",
+        "guzzlehttp/guzzle": "^8.9.1",
         "jenssegers/agent": "^2.6",
         "laravel/fortify": "^1.16",
         "laravel/framework": "^13.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
         "livewire/blaze": "^1.0",
-        "livewire/livewire": "^4.0",
+        "livewire/livewire": "^4.4.14",
         "qirolab/laravel-themer": "^2.4.99",
         "ryangjchandler/laravel-cloudflare-turnstile": "^3.0",
         "spatie/laravel-activitylog": "^5.1",
         "spatie/laravel-sluggable": "^6.0",
-        "srmklive/paypal": "~3.0",
+        "srmklive/paypal": "^3.2",
         "stevebauman/purify": "^6.0"
     },
     "require-dev": {
@@ -38,8 +38,8 @@
         "laravel/sail": "^1.57",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^8.1",
-        "pestphp/pest": "^4.0",
-        "phpunit/phpunit": "^12.0",
+        "pestphp/pest": "^5.5",
+        "phpunit/phpunit": "^13.4.7",
         "rector/rector": "^2.5",
         "spatie/laravel-ignition": "^2.0",
         "spatie/laravel-ray": "^1.32"
@@ -98,11 +98,6 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true
-        },
-        "audit": {
-            "ignore": {
-                "PKSA-fzw3-cjhk-3239": "Filament needs openspout 4, which has no fix. Only the ODS and XLSX readers are affected, and Filament only writes XLSX files."
-            }
         }
     },
     "repositories": [
@@ -135,68 +130,6 @@
                 "extra": {
                     "laravel": {
                         "providers": ["Qirolab\\Theme\\ThemeServiceProvider"]
-                    }
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "flowframe/laravel-trend",
-                "version": "0.4.99",
-                "source": {
-                    "url": "https://github.com/Flowframe/laravel-trend.git",
-                    "type": "git",
-                    "reference": "5ace11d3075932652dc48963faa732c043aeb14d"
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Flowframe\\Trend\\": "src"
-                    }
-                },
-                "require": {
-                    "php": "^8.0",
-                    "illuminate/contracts": "^8.37|^9|^10.0|^11.0|^12.0|^13.0",
-                    "illuminate/database": "^8.37|^9|^10.0|^11.0|^12.0|^13.0",
-                    "illuminate/support": "^8.37|^9|^10.0|^11.0|^12.0|^13.0",
-                    "spatie/laravel-package-tools": "^1.4.3"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "srmklive/paypal",
-                "version": "3.0.99",
-                "source": {
-                    "url": "https://github.com/srmklive/laravel-paypal.git",
-                    "type": "git",
-                    "reference": "1ddc49fd836a4785933ab953452152f3fedbac63"
-                },
-                "dist": {
-                    "url": "https://api.github.com/repos/srmklive/laravel-paypal/zipball/1ddc49fd836a4785933ab953452152f3fedbac63",
-                    "type": "zip",
-                    "reference": "1ddc49fd836a4785933ab953452152f3fedbac63"
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Srmklive\\PayPal\\": "src/"
-                    }
-                },
-                "require": {
-                    "php": ">=7.2|^8.0",
-                    "ext-curl": "*",
-                    "guzzlehttp/guzzle": "~7.0",
-                    "nesbot/carbon": "~2.0|^3.0",
-                    "illuminate/support": "~6.0|~7.0|~8.0|~9.0|^10.0|^11.0|^12.0|^13.0",
-                    "illuminate/console": "~6.0|~7.0|~8.0|~9.0|^10.0|^11.0|^12.0|^13.0"
-                },
-                "extra": {
-                    "laravel": {
-                        "providers": ["Srmklive\\PayPal\\Providers\\PayPalServiceProvider"],
-                        "aliases": {
-                            "PayPal": "Srmklive\\PayPal\\Facades\\PayPal"
-                        }
                     }
                 }
             }
